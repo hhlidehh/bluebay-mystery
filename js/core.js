@@ -1,3 +1,4 @@
+import {dispatch} from './events.js'
 import {accounts,mail,pages,archive,depths,locks,rules} from './content/index.js'
 
 export const list=x=>Array.isArray(x)?x:[]
@@ -5,11 +6,12 @@ export const add=(array,id)=>!array.includes(id) && !!array.push(id)
 export const norm=x=>String(x).toLowerCase().replace(/\s+/g,'')
 export const initialTab=(id='tab-1')=>({id,history:[{id:'home'}],pos:0})
 export function fresh(){
-  return {_v:4,work:{notes:'',seen:[],copies:[],nodes:[],edges:[],stars:[]},accountUnlocks:['investigator'],currentAccount:'investigator',readMailIds:[],receivedMailIds:[],
+  return {_v:4,events:[],chapter:1,work:{notes:'',seen:[],copies:[],nodes:[],edges:[],stars:[]},accountUnlocks:['investigator'],currentAccount:'investigator',readMailIds:[],receivedMailIds:[],
     evidenceIds:[],pageUnlocks:[],toolUnlocks:[],sonarScanRecords:[],submissions:[],
     ui:{tabs:[initialTab()],activeTabId:'tab-1',bookmarks:[],windowLayout:{},muted:false,volume:0.3}}
 }
 export function canAccess(s,id){
+  if(typeof id!=='string')return false
   if(Object.hasOwn(mail,id)){
     return s.accountUnlocks.includes(mail[id].account) && (id!=='das'||s.receivedMailIds.includes(id))
   }
@@ -50,7 +52,7 @@ export function lookup(s,key){
 // Optional reasoning aids can evaluate the same groups without mutating case progress.
 export const matches=(ids,groups)=>groups.filter(group=>group.some(k=>ids.includes(k))).length
 export function progress(s,id){
-  if(!Object.hasOwn(rules,id))return {ok:false}
+  if(typeof id!=='string'||!Object.hasOwn(rules,id))return {ok:false}
   const count=s.evidenceIds.length
   const total=rules[id].length
   const found=matches(s.evidenceIds,rules[id])
@@ -62,12 +64,26 @@ export function submit(s,id){
   s.ui.result=id
   return true
 }
+const events=[
+  {id:'grant.das',trigger:'receive',
+    when:s=>s.submissions.some(id=>['experiment','truth'].includes(id)&&progress(s,id).ok),
+    effect(s){
+      add(s.receivedMailIds,'das')
+      add(s.evidenceIds,'grant')
+      add(s.toolUnlocks,'das')
+    }},
+  {id:'chapter.tank',trigger:'receive',
+    when:s=>s.toolUnlocks.includes('das'),effect:s=>{s.chapter=2}},
+  {id:hit=>'deep.'+hit.target,trigger:'scan',
+    when:(s,hit)=>!!hit.target && depths[hit.id]?.target===hit.target,
+    effect(s,hit){
+      add(s.pageUnlocks,hit.target)
+      add(s.evidenceIds,'echo')
+      add(s.evidenceIds,'response')
+    }}
+]
 export function receive(s){
-  if(!s.submissions.some(id=>['experiment','truth'].includes(id)&&progress(s,id).ok))return false
-  if(!add(s.receivedMailIds,'das'))return false
-  add(s.evidenceIds,'grant')
-  add(s.toolUnlocks,'das')
-  return true
+  return dispatch(s,events,'receive').includes('grant.das')
 }
 export function measure(s,id,value){
   const d=Number(value)
@@ -79,11 +95,7 @@ export function measure(s,id,value){
 export function scan(s,id,value){
   const hit=measure(s,id,value)
   if(!hit)return null
-  if(hit.target){
-    add(s.pageUnlocks,hit.target)
-    add(s.evidenceIds,'echo')
-    add(s.evidenceIds,'response')
-  }
+  dispatch(s,events,'scan',hit)
   s.sonarScanRecords=s.sonarScanRecords.filter(x=>x.id!==id||x.d!==hit.d)
   s.sonarScanRecords.push({id,d:hit.d})
   return hit
@@ -104,7 +116,7 @@ export const current=s=>active(s).history[active(s).pos]
 export function navigate(s,entry){
   const t=active(s)
   if(entry.id){
-    if(!canAccess(s,entry.id))return false
+    if(!Object.hasOwn(pages,entry.id)||!canAccess(s,entry.id))return false
     const dest=locks[entry.id]?.target
     if(dest && canAccess(s,dest))entry={id:dest}
   }

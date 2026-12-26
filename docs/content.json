@@ -1,0 +1,1018 @@
+{
+  "base": "75bbb9022162f4de314162423376aeb9fd02a1d6",
+  "accounts": [
+    "investigator",
+    "victim",
+    "director"
+  ],
+  "mail": [
+    {
+      "id": "assignment",
+      "account": "investigator",
+      "index": 0,
+      "title": "📋 委托通知：蓝湾水族馆失踪案",
+      "from": "NEXUS调查总局 <dispatch@nexus.gov>",
+      "evidence": [],
+      "links": [],
+      "bodyHash": "495f0b1241139ba5b0638ae17a64147041b0dd8ae0c09d290e39ba950dcecc86"
+    },
+    {
+      "id": "support",
+      "account": "investigator",
+      "index": 1,
+      "title": "🔑 技术协助：密码分析报告",
+      "from": "NEXUS技术部 <tech@nexus.gov>",
+      "evidence": [],
+      "links": [],
+      "bodyHash": "7f2451eb6f5e7f5d035f283785cf8fe5db86d67d137cc1203f1e2ada70a8dae0"
+    },
+    {
+      "id": "das",
+      "account": "investigator",
+      "index": 2,
+      "title": "📡 新工具授权：深海声呐系统 (DAS)",
+      "from": "NEXUS深海监测部 <deep@nexus.gov>",
+      "evidence": [],
+      "links": [],
+      "bodyHash": "97155b5377d88929295e69a5922bd834fa555807e6d12b71804c1df678289fb3"
+    },
+    {
+      "id": "visit",
+      "account": "victim",
+      "index": 0,
+      "title": "蓝湾海洋馆系统通知",
+      "from": "system@ray-bay-aquarium.com",
+      "evidence": [
+        "rules"
+      ],
+      "links": [],
+      "bodyHash": "0dd936084f560bb66e4484283e9a4a5b2e2a0071a918712371f260a62fa114c0"
+    },
+    {
+      "id": "anonymous",
+      "account": "victim",
+      "index": 1,
+      "title": "未知发件人：不要继续寻找",
+      "from": "unknown@unknown.com",
+      "evidence": [
+        "unknown"
+      ],
+      "links": [],
+      "bodyHash": "461f634b4d498be103e92a2831339fd8c10dd8ef82c2c6c7bd5d7ac2bfe20d0a"
+    },
+    {
+      "id": "diary",
+      "account": "victim",
+      "index": 2,
+      "title": "草稿箱：如果我没有回来",
+      "from": "李清禾",
+      "evidence": [
+        "underground"
+      ],
+      "links": [],
+      "bodyHash": "97e6547dea732c052afadfd20de2d8f97cd22b03f47c90b0680b67140d638321"
+    },
+    {
+      "id": "invite",
+      "account": "director",
+      "index": 0,
+      "title": "📩 邀请：重返深海生命观察计划",
+      "from": "蓝湾海洋研究中心 <contact@bay-marine-research.org>",
+      "evidence": [
+        "invitation"
+      ],
+      "links": [],
+      "bodyHash": "e3437b5dbb2fe0aaf57721e8771721098730124af033170acd6aca717707ef1f"
+    },
+    {
+      "id": "expansion",
+      "account": "director",
+      "index": 1,
+      "title": "📩 关于B区扩建项目最终确认",
+      "from": "蓝湾造船集团项目部 <project@bay-shipyard.com>",
+      "evidence": [
+        "contract"
+      ],
+      "links": [],
+      "bodyHash": "9e7b2d157a23797a1d94a1986b5fde3da7e691a1603feb11679a70dbbf2992d9"
+    },
+    {
+      "id": "maintenance",
+      "account": "director",
+      "index": 2,
+      "title": "📩 9号展缸维护报告（最高权限）",
+      "from": "B区研究部 <b-dept@ray-bay-aquarium.com>",
+      "evidence": [
+        "specimen"
+      ],
+      "links": [],
+      "bodyHash": "fb433f0cfc1608b84f4f660ec91732a0f993eeb70c7be8a20e95e82c9e2d496b"
+    },
+    {
+      "id": "shutdown",
+      "account": "director",
+      "index": 3,
+      "title": "📩 闭馆申请",
+      "from": "陈志远 <zhiyuan_chen@ray-bay-aquarium.com>",
+      "evidence": [
+        "closure"
+      ],
+      "links": [],
+      "bodyHash": "3f7842dc28aeac6b4cb8cf97d08c066ffb06ba97dc866780e2bbd9ada6d96ec3"
+    },
+    {
+      "id": "notice",
+      "account": "director",
+      "index": 4,
+      "title": "📩 给周建国最后一次警告",
+      "from": "陈志远 <zhiyuan_chen@ray-bay-aquarium.com>",
+      "evidence": [
+        "mimic"
+      ],
+      "links": [],
+      "bodyHash": "0f6da1ce478900657643de42eb3b3ad0d9792a65335e0f4f584b4a61edc2bbe2"
+    },
+    {
+      "id": "draft",
+      "account": "director",
+      "index": 5,
+      "title": "草稿箱：如果有人找到这里",
+      "from": "陈志远（未发送）",
+      "evidence": [
+        "warning"
+      ],
+      "links": [],
+      "bodyHash": "7c59de4ce6e5d1c2e5684de56e39a7dd6234e8cae020a0871aeaa18d2d222160"
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "legacy": "NEXUS 首页",
+      "type": "public",
+      "title": "NEXUS 搜索首页",
+      "url": "https://nexus-search.local",
+      "keywords": [
+        "NEXUS",
+        "首页",
+        "搜索",
+        "网络调查",
+        "调查终端"
+      ],
+      "theme": "search",
+      "gate": "public",
+      "wave": false,
+      "evidence": [],
+      "links": [],
+      "bodyHash": "3cc1939bb7f35cbce8fafcf79e2f49fa6cdc2e69a73f8629c37d35a32b1c83ea"
+    },
+    {
+      "id": "aquarium",
+      "legacy": "蓝湾水族馆",
+      "type": "public",
+      "title": "蓝湾海洋馆官方网站",
+      "url": "https://www.ray-bay-aquarium.com",
+      "keywords": [
+        "蓝湾水族馆",
+        "蓝湾海洋馆",
+        "Ray Bay Aquarium",
+        "ray",
+        "鳐鱼"
+      ],
+      "theme": "aquarium",
+      "gate": "public",
+      "wave": true,
+      "evidence": [
+        "closed"
+      ],
+      "links": [
+        "entry"
+      ],
+      "bodyHash": "eca0a749df12b154dec42501dfb36df93376b177e042cc57bf8d8aeedb2c1552"
+    },
+    {
+      "id": "ray",
+      "legacy": "鳐鱼百科",
+      "type": "public",
+      "title": "鳐鱼百科",
+      "url": "https://encyclopedia.ray-bay-aquarium.com/stingray",
+      "keywords": [
+        "鳐鱼",
+        "ray",
+        "Ray",
+        "蓝湾水族馆",
+        "蓝湾海洋馆"
+      ],
+      "theme": "wiki",
+      "gate": "public",
+      "wave": false,
+      "evidence": [],
+      "links": [],
+      "bodyHash": "43921712e0d40e3871e5d6e1c89f4932458b685915e1d6dd55cbffbbfb9cd843"
+    },
+    {
+      "id": "li",
+      "legacy": "李清禾",
+      "type": "public",
+      "title": "关于李清禾的信息",
+      "url": "https://search.nexus.gov/q=李清禾",
+      "keywords": [],
+      "theme": "search",
+      "gate": "public",
+      "wave": false,
+      "evidence": [
+        "missing"
+      ],
+      "links": [],
+      "bodyHash": "5fc0fa0f09df97dec87e1b791f594df5e6ee581a3555f75604c6bdad1db69128"
+    },
+    {
+      "id": "ship",
+      "legacy": "蓝湾造船",
+      "type": "public",
+      "title": "蓝湾造船集团官网",
+      "url": "https://www.bay-shipyard.com",
+      "keywords": [],
+      "theme": "company",
+      "gate": "public",
+      "wave": false,
+      "evidence": [
+        "ship"
+      ],
+      "links": [],
+      "bodyHash": "cefd47a950aace471af5eefee05f4ce4db98361424b6adae064d1136004e4a72"
+    },
+    {
+      "id": "design",
+      "legacy": "蓝湾建筑设计研究院",
+      "type": "public",
+      "title": "蓝湾建筑设计研究院 — 官方网站",
+      "url": "https://www.bay-archdesign.cn",
+      "keywords": [
+        "蓝湾建筑设计研究院",
+        "建筑设计",
+        "设计院",
+        "研究院",
+        "建筑",
+        "建筑师",
+        "城市规划"
+      ],
+      "theme": "design",
+      "gate": "public",
+      "wave": false,
+      "evidence": [],
+      "links": [],
+      "bodyHash": "4225f1b3591ff9a3316239f987f93fe90eaf72d7c0de81869290600d8c489d98"
+    },
+    {
+      "id": "forum",
+      "legacy": "蓝湾论坛",
+      "type": "public",
+      "title": "蓝湾居民论坛",
+      "url": "https://bbs.bay-city.com/abandoned",
+      "keywords": [],
+      "theme": "forum",
+      "gate": "public",
+      "wave": false,
+      "evidence": [
+        "lights"
+      ],
+      "links": [],
+      "bodyHash": "3327bf9e86947b4a2a8615059e7541197f5f0f12d510580f2d186bd530ffe806"
+    },
+    {
+      "id": "chen",
+      "legacy": "陈志远",
+      "type": "public",
+      "title": "陈志远 — 人物百科",
+      "url": "https://encyclopedia.nexus.gov/陈志远",
+      "keywords": [],
+      "theme": "wiki",
+      "gate": "public",
+      "wave": false,
+      "evidence": [
+        "address"
+      ],
+      "links": [],
+      "bodyHash": "194e12c98b8fe21bf89ae42e52ca466f50d08272f2e0a0607b093952127c2b0d"
+    },
+    {
+      "id": "news",
+      "legacy": "蓝湾新闻网",
+      "type": "public",
+      "title": "蓝湾新闻网 — 2012年水族馆关闭报道",
+      "url": "https://news.bay-city.com/2012/aquarium-closure",
+      "keywords": [],
+      "theme": "news",
+      "gate": "public",
+      "wave": false,
+      "evidence": [
+        "press"
+      ],
+      "links": [],
+      "bodyHash": "71d7f7cabcbc8486cc968264c3605fd992a835925ff8af26971e0b435fbf5bea"
+    },
+    {
+      "id": "research",
+      "legacy": "蓝湾海洋研究中心",
+      "type": "public",
+      "title": "蓝湾海洋研究中心 — 官方网站",
+      "url": "https://research.bay-marine.org",
+      "keywords": [
+        "蓝湾海洋研究中心",
+        "海洋研究中心",
+        "海洋研究",
+        "海洋科研",
+        "海洋科学",
+        "研究中心"
+      ],
+      "theme": "lab",
+      "gate": "public",
+      "wave": false,
+      "evidence": [],
+      "links": [
+        "project"
+      ],
+      "bodyHash": "19d5e29097dd978e0c8bbac2319041b2fabe1c0750b54974da681961540162fc"
+    },
+    {
+      "id": "project",
+      "legacy": "深海生命计划",
+      "type": "public",
+      "title": "深海生命计划（DSLOP）— 公开档案",
+      "url": "https://research.bay-marine.org/dslop/public",
+      "keywords": [],
+      "theme": "lab",
+      "gate": "public",
+      "wave": true,
+      "evidence": [],
+      "links": [
+        "report",
+        "partners",
+        "about"
+      ],
+      "bodyHash": "740aac8b63cd23a68ca200a693faf7b2ecfb8390cfb5e381f57b0b8840396588"
+    },
+    {
+      "id": "report",
+      "legacy": "DSLOP项目报告",
+      "type": "public",
+      "title": "蓝湾海洋馆2010年度项目报告",
+      "url": "https://research.bay-marine.org/dslop/report-2010",
+      "keywords": [],
+      "theme": "lab",
+      "gate": "public",
+      "wave": true,
+      "evidence": [
+        "restart"
+      ],
+      "links": [],
+      "bodyHash": "8363752d676896561b4e80750c3d459f5d78359aeeca80e90806501226bbeb8e"
+    },
+    {
+      "id": "partners",
+      "legacy": "DSLOP合作名单",
+      "type": "public",
+      "title": "蓝湾市海洋研究合作名单",
+      "url": "https://research.bay-marine.org/dslop/partners",
+      "keywords": [],
+      "theme": "lab",
+      "gate": "public",
+      "wave": false,
+      "evidence": [
+        "cooperation"
+      ],
+      "links": [],
+      "bodyHash": "e9974dc9a0debfdf2128ccb4e64fe62819435de7baa7802c6b86d8917dd60afa"
+    },
+    {
+      "id": "about",
+      "legacy": "DSLOP公开说明",
+      "type": "public",
+      "title": "DSLOP项目公开说明",
+      "url": "https://research.bay-marine.org/dslop/about",
+      "keywords": [],
+      "theme": "lab",
+      "gate": "public",
+      "wave": true,
+      "evidence": [
+        "public"
+      ],
+      "links": [],
+      "bodyHash": "ec64cc744aac8d42ccc1ddbe88a6ff5b6b458848d9b673688bb80f8f6f6db623"
+    },
+    {
+      "id": "entry",
+      "legacy": "9号展缸登录",
+      "type": "internal",
+      "title": "🔒 内部系统 — 身份验证",
+      "url": "internal://ray-bay-aquarium/admin/login",
+      "keywords": [],
+      "theme": "internal",
+      "gate": "public",
+      "wave": true,
+      "evidence": [],
+      "links": [],
+      "bodyHash": "fdc939b3d5df0c43fd224219f595791f8599ca2e634c8dc0269062cd45d778d7"
+    },
+    {
+      "id": "portal",
+      "legacy": "内部档案门户",
+      "type": "internal",
+      "title": "📂 内部档案系统 v2.1",
+      "url": "internal://ray-bay-aquarium/admin/portal",
+      "keywords": [],
+      "theme": "internal",
+      "gate": "archive",
+      "wave": false,
+      "evidence": [
+        "portal"
+      ],
+      "links": [
+        "staff",
+        "zoneLogin",
+        "restrictedLogin"
+      ],
+      "bodyHash": "358b31762f81bc7c85be6f5c26656463ed7546f3d2f0715c9e95d8f890556309"
+    },
+    {
+      "id": "staff",
+      "legacy": "人员名单",
+      "type": "internal",
+      "title": "📋 工作人员名单",
+      "url": "internal://ray-bay-aquarium/admin/staff",
+      "keywords": [],
+      "theme": "internal",
+      "gate": "archive",
+      "wave": false,
+      "evidence": [
+        "staff"
+      ],
+      "links": [],
+      "bodyHash": "0307fa4a8cf5fee3442824b6b1a75f173a047223a18578da8d910f62b01c1294"
+    },
+    {
+      "id": "zoneLogin",
+      "legacy": "分区详情登录",
+      "type": "internal",
+      "title": "🔒 分区详情 — 密码验证",
+      "url": "internal://ray-bay-aquarium/admin/zones-login",
+      "keywords": [],
+      "theme": "internal",
+      "gate": "archive",
+      "wave": false,
+      "evidence": [],
+      "links": [],
+      "bodyHash": "7cb2cfdf15f460eb8291c214d8e9b76510ff4504ac2f8312bde7ede0a3703ec7"
+    },
+    {
+      "id": "zones",
+      "legacy": "分区详情",
+      "type": "internal",
+      "title": "📊 各分区详细情况",
+      "url": "internal://ray-bay-aquarium/admin/zones",
+      "keywords": [],
+      "theme": "internal",
+      "gate": "zones",
+      "wave": true,
+      "evidence": [
+        "zones"
+      ],
+      "links": [],
+      "bodyHash": "c37799886eb46ab72cc008ac725e61915f23943040fb00198c21a8cdc20296da"
+    },
+    {
+      "id": "restrictedLogin",
+      "legacy": "未开放档案登录",
+      "type": "internal",
+      "title": "🔒 未开放区域档案 — 密码验证",
+      "url": "internal://ray-bay-aquarium/admin/restricted-login",
+      "keywords": [],
+      "theme": "internal",
+      "gate": "archive",
+      "wave": false,
+      "evidence": [],
+      "links": [],
+      "bodyHash": "6a5a8b10e3d22e40f2244559a2b2e1a5ac12281ed3f68816f330b8240bb02dbe"
+    },
+    {
+      "id": "restricted",
+      "legacy": "未开放档案",
+      "type": "internal",
+      "title": "🔍 未开放区域检索系统",
+      "url": "internal://ray-bay-aquarium/admin/restricted",
+      "keywords": [],
+      "theme": "internal",
+      "gate": "restricted",
+      "wave": true,
+      "evidence": [],
+      "links": [],
+      "bodyHash": "d56b354182e0d36207d138a4cb61bc70e874769746a871ae10c76e7de9eee02b"
+    },
+    {
+      "id": "tank",
+      "legacy": "9号展缸",
+      "type": "internal",
+      "title": "🔒 内部档案：9号展缸记录",
+      "url": "internal://ray-bay-aquarium/admin/archive/tank9",
+      "keywords": [],
+      "theme": "internal",
+      "gate": "tank",
+      "wave": true,
+      "evidence": [
+        "tank"
+      ],
+      "links": [],
+      "bodyHash": "9a15eaf6236c34da419930216b309e2ce425456302700f0dec503572196cf462"
+    },
+    {
+      "id": "personnel",
+      "legacy": "陈志远档案",
+      "type": "internal",
+      "title": "📄 员工档案：陈志远",
+      "url": "internal://ray-bay-aquarium/admin/staff/chen-zhiyuan",
+      "keywords": [],
+      "theme": "internal",
+      "gate": "personnel",
+      "wave": false,
+      "evidence": [
+        "credentials"
+      ],
+      "links": [],
+      "bodyHash": "0c97c6a997ca865de2dab4ea57c7a6b337ffc15aa29fcc45ca0809c91b1ae3e0"
+    },
+    {
+      "id": "foundation",
+      "legacy": "蓝湾水族馆_深层",
+      "type": "deep",
+      "title": "🐠 蓝湾海洋馆 — 勘探记录（深层）",
+      "url": "das://archive/foundation",
+      "keywords": [],
+      "theme": "deep",
+      "gate": "deep",
+      "wave": true,
+      "evidence": [
+        "foundation"
+      ],
+      "links": [],
+      "bodyHash": "b38c6435ea399431e0ee815a1337ec132fdf437fae518839cfbde2514306c682"
+    },
+    {
+      "id": "observations",
+      "legacy": "DSLOP项目报告_深层",
+      "type": "deep",
+      "title": "📄 DSLOP项目 — 声呐观测原始数据（深层）",
+      "url": "das://archive/observations",
+      "keywords": [],
+      "theme": "deep",
+      "gate": "deep",
+      "wave": true,
+      "evidence": [
+        "observations"
+      ],
+      "links": [],
+      "bodyHash": "7c0312f18dee85926338dab05f5a4ac25e598009a29d5d23df36b0bbf0562fe4"
+    },
+    {
+      "id": "blueprint",
+      "legacy": "分区详情_深层",
+      "type": "deep",
+      "title": "📊 B区 — 完整地下测绘（深层）",
+      "url": "das://archive/blueprint",
+      "keywords": [],
+      "theme": "deep",
+      "gate": "deep",
+      "wave": true,
+      "evidence": [],
+      "links": [],
+      "bodyHash": "22f9bbea89c6d9ebc610465b9509af2c44bc8984534ffbfd15dfe54107b0ba22"
+    },
+    {
+      "id": "contact",
+      "legacy": "9号展缸_深层",
+      "type": "deep",
+      "title": "⚠ TANK-09 — 第一次接触记录（深层）",
+      "url": "das://archive/contact",
+      "keywords": [],
+      "theme": "deep",
+      "gate": "deep",
+      "wave": true,
+      "evidence": [
+        "contact"
+      ],
+      "links": [],
+      "bodyHash": "c830045587dea9996eaeed0e032de7120a2fd5549e7824d66b26f6d2af88d4d7"
+    },
+    {
+      "id": "last",
+      "legacy": "未开放档案_深层",
+      "type": "deep",
+      "title": "🔒 闭馆前最后24小时 — 内部通讯（深层）",
+      "url": "das://archive/last",
+      "keywords": [],
+      "theme": "deep",
+      "gate": "deep",
+      "wave": true,
+      "evidence": [
+        "last"
+      ],
+      "links": [],
+      "bodyHash": "666d215f8548a612a36d3bbaa3ea9185698d322982271ae88c115fc26c5fd4b5"
+    }
+  ],
+  "archive": [
+    {
+      "keywords": [
+        "9号",
+        "九号",
+        "TANK9",
+        "tank9"
+      ],
+      "to": "tank",
+      "title": "⚠ TANK-09 / 9号展缸",
+      "bodyHash": "b77bb7dd7f5e97e6d7bc252a02cc40a4fe81c28134f13f5e8eee28d278df801a"
+    },
+    {
+      "keywords": [
+        "5号",
+        "五号"
+      ],
+      "title": "🐠 TANK-05 / 5号展缸",
+      "bodyHash": "d5f56bc5308de302c9d8abb675d36c4b04a855263ce7bb8453b3359a1e5be43d"
+    },
+    {
+      "keywords": [
+        "6号",
+        "六号"
+      ],
+      "title": "🐡 TANK-06 / 6号展缸",
+      "bodyHash": "b68c5b61b8ddd7f1cdbe358b7078697c793c58be1dd2c8ad6eb4e9883cc16c87"
+    },
+    {
+      "keywords": [
+        "7号",
+        "七号"
+      ],
+      "title": "🦑 TANK-07 / 7号展缸",
+      "bodyHash": "1d88be3efedc5c6043ebbce7f1a29bfc718526b1e4597d7288838971b5621390"
+    },
+    {
+      "keywords": [
+        "8号",
+        "八号"
+      ],
+      "title": "🦈 TANK-08 / 8号展缸",
+      "bodyHash": "93b2ed04463dd092976c15942770c3eb6d175e8c502c10925dea08ac08066b1a"
+    },
+    {
+      "keywords": [
+        "展缸"
+      ],
+      "title": "📋 展缸索引",
+      "bodyHash": "eb47f1dfe36d6b6aa937d6aa3b8aecb45a1fe74b853b75de5c907456f9f4e8bd"
+    },
+    {
+      "keywords": [
+        "王海生",
+        "海生"
+      ],
+      "title": "📄 王海生 工作日志",
+      "bodyHash": "fafa05d4384ac58a8b237c5f5f99b8e9522a529536611657b46d72374bb41a65"
+    },
+    {
+      "keywords": [
+        "周建国",
+        "建国"
+      ],
+      "title": "📄 周建国 工作日志",
+      "bodyHash": "e534575d58d7f98db5d73b6311afcbed6fb247bd47624a0b958517cbb6025554"
+    },
+    {
+      "keywords": [
+        "陈志远",
+        "志远"
+      ],
+      "to": "personnel",
+      "title": "📄 员工档案：陈志远",
+      "bodyHash": "b88b724462720ce5d53e5f844a0eb3e5073acc1862194e417802160da54b4f6e"
+    },
+    {
+      "keywords": [
+        "深海",
+        "扩建",
+        "B区",
+        "地下"
+      ],
+      "title": "📄 B区扩建工程记录",
+      "bodyHash": "803a2d2d62ea639c1e8b1a74af806f61358b868ae3911dee329cae30068bfd46"
+    }
+  ],
+  "access": [
+    {
+      "id": "entry",
+      "target": "portal",
+      "gate": "archive"
+    },
+    {
+      "id": "zoneLogin",
+      "target": "zones",
+      "gate": "zones"
+    },
+    {
+      "id": "restrictedLogin",
+      "target": "restricted",
+      "gate": "restricted"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "rules",
+      "text": "获得水族馆异常规则文件",
+      "time": "7月13日 李清禾进入蓝湾水族馆",
+      "source": "visit"
+    },
+    {
+      "id": "unknown",
+      "text": "未知者知道9号展缸存在",
+      "time": "7月14日 收到匿名警告",
+      "source": "anonymous"
+    },
+    {
+      "id": "underground",
+      "text": "李清禾发现地下异常区域",
+      "time": "7月13日 最后调查记录",
+      "source": "diary"
+    },
+    {
+      "id": "invitation",
+      "text": "陈志远应DSLOP重启邀请重返计划 并警告B区危险",
+      "time": "2025年5月 DSLOP计划重启 陈志远受邀返回",
+      "source": "invite"
+    },
+    {
+      "id": "contract",
+      "text": "蓝湾造船集团参与水族馆地下建设并试图控制B区",
+      "time": "2011年3月 造船集团要求控制B区",
+      "source": "expansion"
+    },
+    {
+      "id": "specimen",
+      "text": "9号展缸并非水族馆登记生物",
+      "time": "B区研究部承认9号展缸中不是馆内生物",
+      "source": "maintenance"
+    },
+    {
+      "id": "closure",
+      "text": "陈志远申请闭馆并警告地下区域危险",
+      "time": "2012年6月 陈志远试图关闭水族馆",
+      "source": "shutdown"
+    },
+    {
+      "id": "mimic",
+      "text": "9号展缸具有未知响应能力并能模仿人类声音",
+      "time": "陈志远警告9号展缸出现模仿声音行为",
+      "source": "notice"
+    },
+    {
+      "id": "warning",
+      "text": "水族馆异常事件早于李清禾调查 陈志远暗示存在物具有观察能力",
+      "time": "陈志远留下的最终警告",
+      "source": "draft"
+    },
+    {
+      "id": "closed",
+      "text": "官方记录显示水族馆2012年关闭",
+      "time": "2012年 蓝湾水族馆停止运营",
+      "source": "aquarium"
+    },
+    {
+      "id": "missing",
+      "text": "李清禾最后进入废弃水族馆",
+      "time": "2025年7月13日 李清禾失踪",
+      "source": "li"
+    },
+    {
+      "id": "ship",
+      "text": "造船集团参与深海研究项目",
+      "time": "2020年 深海工程启动",
+      "source": "ship"
+    },
+    {
+      "id": "lights",
+      "text": "废弃水族馆关闭后仍然出现灯光",
+      "time": "2012年后 水族馆异常现象",
+      "source": "forum"
+    },
+    {
+      "id": "address",
+      "text": "获得馆长陈志远的邮箱地址",
+      "time": "陈志远曾任蓝湾海洋馆馆长",
+      "source": "chen"
+    },
+    {
+      "id": "press",
+      "text": "2012年新闻报道暗示水族馆关闭另有隐情",
+      "time": "2012年6月 蓝湾新闻网报道闭馆内幕",
+      "source": "news"
+    },
+    {
+      "id": "restart",
+      "text": "DSLOP项目2010年启动 2012年暂停 2025年重启 陈志远与李清禾受邀",
+      "time": "2025年 DSLOP重启 陈志远被邀请返回",
+      "source": "report"
+    },
+    {
+      "id": "cooperation",
+      "text": "DSLOP项目涉及政府、企业、学术多方合作",
+      "time": "2010年 蓝湾市多机构参与深海研究",
+      "source": "partners"
+    },
+    {
+      "id": "public",
+      "text": "DSLOP项目公开宣称研究天然深海空腔中的未知生物",
+      "time": "2010年 DSLOP项目正式启动",
+      "source": "about"
+    },
+    {
+      "id": "portal",
+      "text": "进入水族馆内部档案系统",
+      "time": "获得内部系统访问权限",
+      "source": "portal"
+    },
+    {
+      "id": "staff",
+      "text": "获得水族馆工作人员名单",
+      "time": "2012年 馆内人事档案",
+      "source": "staff"
+    },
+    {
+      "id": "zones",
+      "text": "B区为未开放深海研究区存在9号展缸",
+      "time": "2011年 B区地下层扩建",
+      "source": "zones"
+    },
+    {
+      "id": "tank",
+      "text": "9号展缸没有官方生物记录",
+      "time": "未知时间 水族馆异常档案",
+      "source": "tank"
+    },
+    {
+      "id": "credentials",
+      "text": "获得馆长陈志远的邮箱密码线索",
+      "time": "馆内档案记录显示密码为员工编号",
+      "source": "personnel"
+    },
+    {
+      "id": "foundation",
+      "text": "建馆勘探在B区发现远古凿痕与异常水声",
+      "time": "",
+      "source": "foundation"
+    },
+    {
+      "id": "observations",
+      "text": "DSLOP声呐数据证明9号展缸存在物具有主动声学响应",
+      "time": "",
+      "source": "observations"
+    },
+    {
+      "id": "contact",
+      "text": "9号展缸存在物的第一次接触记录 它不是在回应——是在等待",
+      "time": "",
+      "source": "contact"
+    },
+    {
+      "id": "last",
+      "text": "闭馆前B区研究部最后通讯:它开始使用我们的名字",
+      "time": "",
+      "source": "last"
+    },
+    {
+      "id": "login",
+      "text": "成功破解并登录李清禾邮箱",
+      "time": "调查员获得受害者邮箱访问权限",
+      "source": "victim"
+    },
+    {
+      "id": "grant",
+      "text": "获得NEXUS深海声呐系统授权",
+      "time": "调查总部授予声呐探测权限",
+      "source": "das"
+    },
+    {
+      "id": "echo",
+      "text": "声呐探测解锁了隐藏档案",
+      "time": "声呐扫描发现深层真相",
+      "source": "scan"
+    },
+    {
+      "id": "response",
+      "text": "深海声呐探测到B区地下空腔延伸数百米并存在主动声波回应",
+      "time": "声呐扫描异常",
+      "source": "scan"
+    }
+  ],
+  "rules": {
+    "official": [],
+    "experiment": [
+      [
+        "ship",
+        "contract"
+      ],
+      [
+        "tank",
+        "specimen"
+      ],
+      [
+        "invitation",
+        "closure",
+        "warning",
+        "address",
+        "credentials",
+        "restart"
+      ]
+    ],
+    "truth": [
+      [
+        "rules"
+      ],
+      [
+        "tank",
+        "specimen"
+      ],
+      [
+        "underground"
+      ],
+      [
+        "invitation",
+        "closure",
+        "warning"
+      ]
+    ]
+  },
+  "depths": {
+    "aquarium": {
+      "depth": 2008,
+      "target": "foundation"
+    },
+    "report": {
+      "depth": 2010,
+      "target": "observations"
+    },
+    "zones": {
+      "depth": 2011,
+      "target": "blueprint"
+    },
+    "tank": {
+      "depth": 999,
+      "target": "contact"
+    },
+    "restricted": {
+      "depth": 2012,
+      "target": "last"
+    }
+  },
+  "endings": [
+    {
+      "legacy": 1,
+      "id": "official",
+      "evidence": [],
+      "links": [],
+      "hint": "📋 初步判断已形成",
+      "description": "你已掌握李清禾失踪的基本线索，可以就此提交一份常规失踪报告结案。",
+      "submit": "提交：普通失踪案件",
+      "bodyHash": "4cbec3b1acc139c57e7b5c16d4657f342f508b3b89dbbcce1e706f6f4163cdef"
+    },
+    {
+      "legacy": 2,
+      "id": "experiment",
+      "evidence": [],
+      "links": [],
+      "hint": "🔬 发现了背后的组织",
+      "description": "造船集团、秘密扩建、9号展缸——你揭开了蓝湾水族馆被掩盖的真相。但陈志远似乎知道更多。",
+      "submit": "提交：非法深海实验设施",
+      "bodyHash": "266e005a57a2e3e2ac4fb37ff8bec7bdb8bdc7d581d23e23d0249c9afb85a366"
+    },
+    {
+      "legacy": 3,
+      "id": "truth",
+      "evidence": [],
+      "links": [],
+      "hint": "🌊 深渊回响",
+      "description": "你收集了全部证据——李清禾的勘察、陈志远的警告、DSLOP的真相。水族馆只是一个容器。",
+      "submit": "提交：水族馆异常事件",
+      "bodyHash": "d7be265c6c7b22b9cc2fb36dd69d54173aa87ffea4f9970e5874101a86a2f302"
+    },
+    {
+      "legacy": "3-fallback",
+      "id": "fragment",
+      "evidence": [],
+      "links": [],
+      "bodyHash": "c2f46850e01069bb2088fe1264d0fadffe19059e33ef61a37346ffee95258359"
+    }
+  ],
+  "assets": {
+    "raybay_barea_blueprint.png": "a671e57271fbf007108e28bf0c5754ba7d16ced9696a367d3c12fe6d15f6c90e",
+    "waves.mp3": "6abb7681406de9bddae0427b0342709236a3c6f6a1e76327280f632d6e8302f0"
+  }
+}

@@ -1,6 +1,8 @@
 const run=require('./browser.cjs')
 const assert=require('node:assert/strict')
 run(async(p,shot)=>{
+  const narrow=process.env.NARROW==='1'
+  if(narrow)await p.setViewportSize({width:390,height:844})
   const click=q=>p.locator(q).first().click()
   const fill=(id,v)=>p.fill('#'+id,v)
   const app=async id=>{
@@ -12,7 +14,11 @@ run(async(p,shot)=>{
       await click('#desktop [data-open="'+id+'"]')
     }
   }
-  const attr=(k,v)=>click('[data-'+k+'="'+v+'"]')
+  const attr=async(k,v)=>{
+    if(k==='mail'&&await p.locator('#mailBody.reading').count()&&!(await p.locator('[data-mail="'+v+'"]').isVisible()))
+      await click('#mailBody article [data-account]')
+    await click('[data-'+k+'="'+v+'"]')
+  }
   const go=async v=>{await fill('addr',v);await p.press('#addr','Enter')}
   const proof=id=>click('.activeWindow [data-collect="'+id+'"]')
   const login=async (email,pass)=>{
@@ -24,6 +30,7 @@ run(async(p,shot)=>{
   const enter=async(id,v)=>{await fill(id,v);await p.press('#'+id,'Enter')}
   const state=()=>p.evaluate(()=>JSON.parse(localStorage.aquarium_save_v4))
   if(await p.locator('[data-action="start"]').count())await attr('action','start')
+  await click('#sound')
   await app('mail')
   await attr('mail','assignment')
   await attr('mail','support')
@@ -81,7 +88,30 @@ run(async(p,shot)=>{
     await go(key)
     if(d===999)assert.match(await p.innerText('#web'),/999号/)
     await app('sonar')
+    if(d===2008){
+      await enter('depth','')
+      assert.match(await p.innerText('#echo'),/整数/)
+      await enter('depth','9000')
+      await p.waitForSelector('#send:enabled')
+      assert.ok(!(await state()).evidenceIds.includes('response'))
+    }
     await enter('depth',String(d))
+    await p.waitForSelector('#send:enabled')
+    if(d===2008){
+      await enter('depth',String(d))
+      await p.waitForSelector('#send:enabled')
+      assert.equal((await state()).sonarScanRecords.length,2)
+      await click('[data-compare="0"]')
+      assert.match(await p.innerText('#comparison'),/9000/)
+      await click('[data-history="1"]')
+      await p.waitForSelector('#toast',{state:'hidden',timeout:5500})
+      for(const [width,height] of [[1920,1080],[390,844],[1366,768]]){
+        await p.setViewportSize({width,height})
+        await shot(width+'-sonar')
+      }
+      if(narrow)await p.setViewportSize({width:390,height:844})
+    }
+    assert.ok(await p.locator('#waves').evaluate(a=>a.paused&&a.muted))
     await click('#echo [data-page]')
     assert.match(await p.inputValue('#addr'),/^das:/)
     if(d===2011){
@@ -123,6 +153,7 @@ run(async(p,shot)=>{
   await attr('link','rules')
   await p.fill('[data-note=closed]','<img src=x>')
   await p.fill('[data-note=closed]','核对时间线')
+  await p.waitForSelector('#toast',{state:'hidden',timeout:5500})
   await shot('board')
   await p.fill('[data-note=closed]','<img src=x>')
   await click('#case [data-file=notes]')

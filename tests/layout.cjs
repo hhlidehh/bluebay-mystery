@@ -18,6 +18,12 @@ run(async(p,shot)=>{
   await p.fill('#addr','蓝湾水族馆')
   await p.press('#addr','Enter')
   await click('#star')
+  await click('[data-jump="2"]')
+  await p.waitForFunction(()=>document.querySelector('#web').scrollTop>0)
+  await click('[data-nav=new]')
+  await click('[data-switch=tab-1]')
+  assert.ok(await p.locator('#web').evaluate(el=>el.scrollTop>0))
+  await click('[data-jump="0"]')
   await click('#task-browser')
   await p.waitForSelector('#toast',{state:'hidden',timeout:6000})
   for(const [width,height] of [[1920,1080],[1366,768],[390,844]]){

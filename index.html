@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/sites.css">
 <link rel="stylesheet" href="css/workspace.css">
+<link rel="stylesheet" href="css/sonar.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -30,6 +31,7 @@
 <p><button data-action="layout">恢复默认窗口布局</button></p>
 <hr><h3>本地存档</h3>
 <p>进度保存在此浏览器中。仅导入本游戏导出的 JSON。</p>
+<button data-action="recover" id="recover" hidden>恢复旧版备份</button>
 <button data-action="export">导出进度</button>
 <label class="file">导入进度 <input id="import" type="file" accept=".json"></label>
 <p><button class="danger" data-action="reset">重置档案</button>

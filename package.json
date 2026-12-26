@@ -1,4 +1,4 @@
 {
   "name":"bluebay-nexus","private":true,"type":"module",
-  "scripts":{"test":"node --test tests/*.test.js","e2e":"node tests/play.cjs && node tests/layout.cjs","start":"python -m http.server 8080 --bind 127.0.0.1"}
+  "scripts":{"check":"node tests/manifest.js","test":"node tests/manifest.js && node --test tests/*.test.js","e2e":"node tests/play.cjs && node tests/layout.cjs && node tests/session.cjs","start":"python -m http.server 4173 --bind 127.0.0.1"}
 }

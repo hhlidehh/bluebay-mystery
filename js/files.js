@@ -1,3 +1,4 @@
+import {applyChapter} from './events.js'
 import {mail,pages} from './content/index.js'
 import {catalog,copy,dirs,destination,move} from './workspace.js'
 import {$,button,esc} from './utils.js'
@@ -17,10 +18,7 @@ registerViewer('document',({s},area,doc)=>{
     el.removeAttribute('data-page')
     el.style.cursor='default'
   }
-  if(ref.id==='tank'&&s.toolUnlocks.includes('das')){
-    const walker=document.createTreeWalker(area,NodeFilter.SHOW_TEXT)
-    while(walker.nextNode())walker.currentNode.nodeValue=walker.currentNode.nodeValue.replaceAll('9','999')
-  }
+  applyChapter(area,s,ref.id)
 })
 registerViewer('audio',(_,area,doc)=>{
   if(doc.asset!=='assets/waves.mp3')return

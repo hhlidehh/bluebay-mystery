@@ -9,13 +9,13 @@ async function run(test, legacy=false) {
   const browser = await chromium.launch({executablePath: process.env.BROWSER || (fs.existsSync(edge)?edge:undefined)})
   const base = 'http://localhost:49813/game/'
   const errors = []
-  const dir = 'docs/screens'
+  const dir = process.env.SCREEN_DIR || 'docs/screens'
   fs.mkdirSync(dir,{recursive:true})
   // Serve only repository assets. Exercise a non-root deployment with no network.
   const server = require('node:http').createServer((req,res)=>{
     const f = req.url.slice('/game/'.length)
     const ext=path.extname(f)
-    if (!req.url.startsWith('/game/') || !/^[a-zA-Z0-9_./-]+$/.test(f) || f.includes('..') || (!legacy && !fs.existsSync(f))) {
+    if (!req.url.startsWith('/game/') || !/^(?:index\.html|(?:js|assets|css)\/[a-zA-Z0-9_./-]+)$/.test(f) || f.includes('..') || (!legacy && !fs.existsSync(f))) {
       res.writeHead(404).end()
       return
     }
@@ -27,6 +27,7 @@ async function run(test, legacy=false) {
     const page=await browser.newPage({viewport:{width:1366,height:768}})
     page.setDefaultTimeout(3500)
     page.on('pageerror',e=>errors.push(String(e)))
+    page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
     await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():(errors.push(route.request().url()),route.abort()))
     await page.goto(base+'index.html')
     const shot=name=>page.screenshot({path:dir+'/'+name+'.png',animations:'disabled'})

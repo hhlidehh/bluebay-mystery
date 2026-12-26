@@ -13,9 +13,10 @@ import {sonar} from './sonar.js'
 
 const settings=$('settings')
 let blocked=false,leaving=false,s
-try{s=load()}catch(e){
+try{s=load(()=>{$('saveDot').textContent='迁移写入失败，请导出进度'})}catch(e){
   blocked=true
   $('fault').textContent='存档读取失败，原数据保留，自动保存已暂停。可导入备份或重置。'+e.message
+  try{$('recover').hidden=!localStorage.getItem(OLD)||!localStorage.getItem(KEY)}catch{}
   settings.showModal()
 }
 const continuing=!!s
@@ -88,9 +89,11 @@ document.addEventListener('click',e=>{
   if(!el)return
   const d=el.dataset
   if(d.collect&&collect(s,el.closest('[data-source]')?.dataset.source,d.collect))changed()
-  if(d.submit&&submit(s,d.submit)){
-    changed()
-    $('result').scrollIntoView()
+  if(d.submit){
+    if(submit(s,d.submit)){
+      changed()
+      $('result').scrollIntoView()
+    }else toast('调查失败 · 证据不足。报告被退回。')
   }
   if(d.action==='receive'&&receive(s)){
     box.render()
@@ -110,6 +113,16 @@ document.addEventListener('click',e=>{
   if(d.action==='mute'){s.ui.muted=!s.ui.muted;changed()}
   if(d.action==='settings')settings.showModal()
   if(d.action==='export')download()
+  if(d.action==='recover'){
+    try{
+      const backup=migrate(JSON.parse(localStorage.getItem(OLD)))
+      if(confirm('用保留的旧版进度覆盖损坏的新档？')){
+        persist(backup)
+        leaving=true
+        location.reload()
+      }
+    }catch{$('fault').textContent='旧版进度无法恢复，请导入备份或重置。'}
+  }
   if(d.action==='back')settings.close()
   if(d.action==='reset')reset()
   records.handle(d)

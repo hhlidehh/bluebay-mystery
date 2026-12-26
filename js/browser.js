@@ -1,3 +1,4 @@
+import {applyChapter} from './events.js'
 import {pages,depths,locks} from './content/index.js'
 import {add,canAccess,resolve,navigate,lookup,active,current,tabAction,search,unlock} from './core.js'
 import {$,esc,button,syncEvidence} from './utils.js'
@@ -40,10 +41,7 @@ export function browser({s,changed,open,save}){
         web.prepend(hero)
         hero.insertAdjacentHTML('afterend','<nav><button data-jump="0">首页</button><button data-jump="1">场馆信息</button><button data-jump="2">访客须知</button></nav>')
       }
-      if(page.id==='tank'&&s.toolUnlocks.includes('das')){
-        const walker=document.createTreeWalker(web,NodeFilter.SHOW_TEXT)
-        while(walker.nextNode())walker.currentNode.nodeValue=walker.currentNode.nodeValue.replaceAll('9','999')
-      }
+      applyChapter(web,s,page.id)
       const deep=depths[h.id]?.target
       if(deep&&canAccess(s,deep))web.insertAdjacentHTML('beforeend',button('page',deep,'声呐已解锁 · '+pages[deep].title))
       web.querySelectorAll('[data-page]:not(button)').forEach(el=>{el.tabIndex=0;el.role='link'})
@@ -67,7 +65,8 @@ export function browser({s,changed,open,save}){
   }
   const go=()=>{if($('addr').value.trim())goto(resolve(s,$('addr').value))}
   function handle(d){
-    if(d.jump)web.querySelectorAll('header,h3:not(header h3)')[Number(d.jump)]?.scrollIntoView({block:'start'})
+    if(d.jump==='0')web.scrollTop=0
+    else if(d.jump)web.querySelectorAll('header,h3:not(header h3)')[Number(d.jump)]?.scrollIntoView({block:'start'})
     if(d.nav==='star'&&current(s).id){
       const id=current(s).id
       if(u.bookmarks.includes(id))u.bookmarks=u.bookmarks.filter(x=>x!==id)
@@ -95,12 +94,19 @@ export function browser({s,changed,open,save}){
       else web.querySelector('.hint').textContent='验证失败，请检查访问码。'
     }
   }
+  // A hidden window has no scroll range. Restore once its first layout is measurable.
+  const restore=new ResizeObserver(()=>{
+    if(!web.clientHeight)return
+    web.scrollTop=current(s).scroll||0
+    restore.disconnect()
+  })
+  restore.observe(web)
   let scrollSave
   web.onscroll=()=>{
     if(!web.clientHeight)return
     current(s).scroll=web.scrollTop
     clearTimeout(scrollSave)
-    scrollSave=setTimeout(save,180)
+    scrollSave=setTimeout(()=>{scrollSave=null;save()},180)
   }
   window.addEventListener('pagehide',()=>{if(scrollSave&&web.clientHeight)save()})
   render()

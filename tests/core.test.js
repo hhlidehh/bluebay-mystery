@@ -1,4 +1,5 @@
 import {catalog,copy,move} from '../js/workspace.js'
+import {dispatch} from '../js/events.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as c from '../js/core.js'
@@ -18,7 +19,45 @@ test('pinned content, links, access rules and evidence',()=>{
  }
  for(const id of Object.values(data.rules).flat(2))assert.ok(data.evidence[id])
  assert.equal(data.archive.length,10)
+ assert.equal(new Set(Object.values(data.pages).map(p=>p.url)).size,28)
+ for(const [k,v] of Object.entries(data.locks)){
+   assert.ok(data.pages[k]&&data.pages[v.target])
+   assert.equal(data.pages[v.target].gate,v.gate)
+ }
+ for(const {to} of data.archive)if(to)assert.equal(data.pages[to].gate,to)
+ for(const [k,{target}] of Object.entries(data.depths)){
+   assert.ok(data.pages[k].wave)
+   assert.equal(data.pages[target].gate,'deep')
+ }
  assert.equal(Object.keys(data.evidence).length,31)
+})
+test('independent five-proof endings, legacy alternatives, public aliases',()=>{
+ for(const id of ['official','experiment','truth']){
+   const s=c.fresh()
+   const docs={official:['aquarium','li','ship','news','forum'],experiment:['chen','ship','li','aquarium','maintenance'],truth:['visit','diary','maintenance','shutdown']}
+   if(id!=='official')c.login(s,data.accounts.director.mail,'ADM1965')
+   if(id==='truth')c.login(s,data.accounts.victim.mail,'ray2008')
+   for(const k of docs[id]){
+     assert.ok(c.collect(s,k,(data.pages[k]||data.mail[k]).evidence[0]))
+   }
+   assert.equal(s.evidenceIds.length,5)
+   assert.ok(c.submit(s,id))
+   assert.equal(c.receive(s),id!=='official')
+   if(id==='experiment')assert.ok(!c.submit(s,'truth'))
+   if(id==='truth')assert.ok(!c.submit(s,'experiment'))
+ }
+ assert.ok(c.search(' RaY BAY Aquarium ').includes(data.pages.aquarium))
+ assert.ok(c.resolve(c.fresh(),'https://outside.invalid').error)
+ assert.equal(c.resolve(c.fresh(),'dsLoP 项目报告').id,'report')
+})
+test('event predicates, once and default-off test fixtures',()=>{
+ const s=c.fresh()
+ const fixture={id:'unit',trigger:'test',when:(_,v)=>v===1,effect:x=>x.notes='ok'}
+ const rules=[fixture,{...fixture,id:'off',enabled:false}]
+ assert.deepEqual(dispatch(s,rules,'test',0),[])
+ assert.deepEqual(dispatch(s,rules,'test',1),['unit'])
+ assert.deepEqual(dispatch(s,rules,'test',1),[])
+ assert.deepEqual(migrate(s).events,[])
 })
 test('all directions and exactly five proofs',()=>{
  const s=c.fresh()
@@ -33,6 +72,7 @@ test('all directions and exactly five proofs',()=>{
  c.collect(s,'ship','ship')
  assert.ok(c.submit(s,'experiment')&&c.receive(s)&&!c.receive(s))
  assert.deepEqual(migrate(s).submissions,s.submissions)
+ assert.deepEqual(migrate(s).events,['grant.das','chapter.tank'])
 })
 test('file references and board validation',()=>{
  const s=c.fresh()

@@ -78,7 +78,12 @@ if(require.main===module){
   fs.mkdirSync('js/content',{recursive:true})
   for(const [k,v] of Object.entries(output)){
     console.log(k,Object.keys(v).length)
-    fs.writeFileSync('js/content/'+k+'.js','export default '+JSON.stringify(v,null,2)+'\n')
+    const literal=JSON.stringify(v,null,2).replace(/"body": ("(?:[^"\\]|\\.)*")/g,(_,quoted)=>{
+      const body=JSON.parse(quoted)
+      if(body.includes('`')||body.includes('${')||body.includes('\\'))return '"body": '+quoted
+      return '"body": `'+body.replace(/ $/gm,'\\x20')+'`'
+    })
+    fs.writeFileSync('js/content/'+k+'.js','export default '+literal+'\n')
   }
   console.table(Object.values(evidence))
 }

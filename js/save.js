@@ -33,8 +33,9 @@ function restoreTabs(s,tabs,activeId,old){
 export function migrate(d){
   if(![2,3,4].includes(d?._v))throw Error('无法识别存档版本')
   const old=d._v<4, s=fresh()
-  if(old?![d.clues,d.loggedInAccounts,d.browserTabs].some(Array.isArray)&&!d.accts:
-    ![d.evidenceIds,d.accountUnlocks,d.ui?.tabs,d.pageUnlocks,d.readMailIds,d.toolUnlocks,d.submissions,d.sonarScanRecords].every(Array.isArray))
+  const hasLegacyAccounts=d.accts&&Object.keys(accounts).some(k=>typeof d.accts[k]==='object'&&d.accts[k])
+  if(old?![d.clues,d.loggedInAccounts,d.browserTabs].some(Array.isArray)&&!hasLegacyAccounts:
+    ![d.evidenceIds,d.accountUnlocks,d.ui?.tabs,d.pageUnlocks,d.readMailIds,d.receivedMailIds,d.toolUnlocks,d.submissions,d.sonarScanRecords].every(Array.isArray))
     throw Error('进度结构不完整')
   for(const key of Object.keys(accounts)){
     if(list(old?d.loggedInAccounts:d.accountUnlocks).includes(key)||(old&&d.accts?.[key]?.loggedIn===true))add(s.accountUnlocks,key)
@@ -56,11 +57,14 @@ export function migrate(d){
   const das=old?d.sonarUnlocked===true || list(d.accts?.investigator?.mails).some(m=>m?.title===mail.das.title):
     d.toolUnlocks.includes('das')&&list(d.receivedMailIds).includes('das')
   if(das){
+    s.events.push('grant.das','chapter.tank')
+    s.chapter=2
     s.toolUnlocks.push('das')
     s.receivedMailIds.push('das')
     for(const [key,{target,depth}] of Object.entries(depths)){
       if(canAccess(s,key)&&(old?d.deepUnlocked?.[pages[target].legacy]===true:flags.includes(target))){
         add(s.pageUnlocks,target)
+        add(s.events,'deep.'+target)
         s.sonarScanRecords.push({id:key,d:depth})
       }
     }
@@ -90,7 +94,7 @@ export function migrate(d){
   const u=old?{}:d.ui
   for(const id of list(d.submissions))if(!old&&typeof id==='string'&&progress(s,id).ok)add(s.submissions,id)
   if(s.submissions.includes(u.result))s.ui.result=u.result
-  if(s.readMailIds.includes(u.mailId))s.ui.mailId=u.mailId
+  if(s.readMailIds.includes(u.mailId)&&mail[u.mailId].account===s.currentAccount)s.ui.mailId=u.mailId
   for(const key of ['browser','case','sonar','report','mail','files','viewer']){
     const g=u.windowLayout?.[key]
     if(g&&[g.x,g.y,g.w,g.h].every(Number.isFinite)){
@@ -107,10 +111,13 @@ export function migrate(d){
 export function persist(s){
   localStorage.setItem(KEY,JSON.stringify(s))
 }
-export function load(){
+export function load(onWriteError){
   const raw=localStorage.getItem(KEY)??localStorage.getItem(OLD)
   if(raw===null)return null
   const s=migrate(JSON.parse(raw))
-  if(localStorage.getItem(KEY)===null)persist(migrate(s))
+  if(localStorage.getItem(KEY)===null){
+    const validated=migrate(s)
+    try{persist(validated)}catch{onWriteError?.()}
+  }
   return s
 }

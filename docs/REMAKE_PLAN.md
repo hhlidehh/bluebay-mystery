@@ -15,3 +15,7 @@
 ## P2 · 虚拟文件、图纸查看器、档案与证据板
 
 新增 js/workspace、files、case、css/workspace，更新 core、save、mail、browser、endings、main。副本仅存来源和位置，打开时查权限；图纸复用原图，海浪保留网页声效。个人备注和连线不参与结案。npm test 6/6，npm run e2e 两组 Edge 通过，含地图缩放、移动删除恢复、笔记和连线刷新、邮件副本及定位，见 map、board 截图。下一步 P3 声呐与事件。
+
+## P3 · DAS 波形、扫描记录、音频生命周期与原事件
+
+完成 js/sonar、audio、events、core、save、browser、files、main 及 css/sonar，更新 tests、DEV 和本目录交付文档。原五组映射与授权顺序不变，空输入不揭晓答案，可选帮助需要确认。仅合法命中可解锁，新增事件未进入案件。npm test 清单和 8 项通过，npm run e2e 三组通过，额外窄屏流程通过。已保留素材并记录 18 张截图。四阶段完成，不合并、不推送、不部署。后续决策见 NEXT_STEPS.md。

@@ -25,7 +25,7 @@
 #web.aquarium header p[style],.aquarium header h3{color:white!important;margin:4px;font:italic 20px Georgia,serif}
 .aquarium nav{display:flex;background:#006998;justify-content:center;position:sticky;top:0}
 .aquarium nav button{font-size:14px;border-right:1px solid #ffffff66;border-radius:0}
-.aquarium>h3,.company h2{padding:8px;border-bottom:3px solid var(--ink)}
+.aquarium>h3,.company h2{scroll-margin-top:48px;padding:8px;border-bottom:3px solid var(--ink)}
 #web.forum{background:#e6edf6;counter-reset:floor;font:14px/1.7 SimSun,serif;--ink:#355789}
 .forum h2{border-top:12px solid #395885;padding-top:22px}
 #web.forum .card{border:1px solid #bacedf;box-shadow:inset 50px 0 #edf5fd;padding-left:66px;position:relative}

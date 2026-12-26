@@ -24,7 +24,7 @@ export function mailbox({s,changed,toast}){
     <button class="primary">登录</button><p role="alert" id="loginMsg"></p></form>`:
     `<nav><h3>收件箱　${list.filter(unread).length} 未读</h3><input type="search" id="mailQuery" placeholder="搜索主题或正文"><div id="inbox"></div></nav>
     <article data-source="${reading?m.id:''}">${reading?`<header>
-    ${button('account',key,'返回列表')}<h2>${m.title}</h2>
+    ${button('account',key,'返回列表')}${button('copy',m.id,'保存副本到案件档案')}<h2>${m.title}</h2>
     发件人　${esc(m.from)}<br>${['diary','draft','shutdown','notice'].includes(m.id)?'所属账户':'收件人'}　${accounts[key].mail}
     ${['invite','expansion'].includes(m.id)?'<br>时　间　'+m.body.match(/时间：([^<]+)/)[1]:''}</header>${m.body}`:'<p class="empty">选择一封邮件以阅读</p>'}</article>`}`
     if(form){

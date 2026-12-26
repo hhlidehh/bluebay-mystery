@@ -1,3 +1,4 @@
+import {restoreWorkspace} from './workspace.js'
 import {accounts,mail,pages,evidence,depths} from './content/index.js'
 import {fresh,canAccess,list,add,initialTab,measure,progress} from './core.js'
 export const KEY='aquarium_save_v4', OLD='aquarium_save'
@@ -100,6 +101,7 @@ export function migrate(d){
   if(Number.isFinite(u.volume))s.ui.volume=Math.max(0,Math.min(1,u.volume))
   s.ui.bookmarks=[...new Set(list(u.bookmarks).filter(id=>typeof id==='string'&&Object.hasOwn(pages,id)&&canAccess(s,id)))]
   restoreTabs(s,old?d.browserTabs:u.tabs,old?d.browserTabs?.[d.activeBrowserTab]?.id:u.activeTabId,old)
+  restoreWorkspace(s,old?null:d.work)
   return s
 }
 export function persist(s){

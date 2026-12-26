@@ -11,3 +11,7 @@
 ## P1 · 工作站、浏览器与邮件客户端
 
 完成 index、css/style 与 sites、js/desktop、wm、main、browser、mail、save。窗口支持边缘吸附、切换、最大化与还原、缩放、布局恢复和重置。加入启动、设置、收藏、搜索、邮件阅读及站点主题。保留原文、读信与手动取证分离。npm test 5/5，Edge play 和 layout 通过，截图见 docs/screens，390 宽采用应用切换。下一步 P2 文件、笔记与证据板。
+
+## P2 · 虚拟文件、图纸查看器、档案与证据板
+
+新增 js/workspace、files、case、css/workspace，更新 core、save、mail、browser、endings、main。副本仅存来源和位置，打开时查权限；图纸复用原图，海浪保留网页声效。个人备注和连线不参与结案。npm test 6/6，npm run e2e 两组 Edge 通过，含地图缩放、移动删除恢复、笔记和连线刷新、邮件副本及定位，见 map、board 截图。下一步 P3 声呐与事件。

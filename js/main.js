@@ -5,7 +5,10 @@ import {$,syncEvidence} from './utils.js'
 import {windows} from './wm.js'
 import {browser} from './browser.js'
 import {mailbox} from './mail.js'
-import {reports,dossier} from './endings.js'
+import {dossier} from './case.js'
+import {files} from './files.js'
+import {mail} from './content/index.js'
+import {reports} from './endings.js'
 import {sonar} from './sonar.js'
 
 const settings=$('settings')
@@ -55,17 +58,27 @@ function download(){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 let instrument
-const wm=windows({mail:'委托邮箱',browser:'NEXUS 搜索',case:'案件档案',report:'调查报告',sonar:'深海声呐'},()=>instrument?.update(),s.ui.windowLayout,save,id=>id!=='sonar'||s.toolUnlocks.includes('das'))
+const wm=windows({mail:'委托邮箱',browser:'NEXUS 搜索',case:'案件档案',report:'调查报告',sonar:'深海声呐',files:'文件管理',viewer:'查看器'},()=>instrument?.update(),s.ui.windowLayout,save,id=>id!=='sonar'||s.toolUnlocks.includes('das'))
 const context={s,open:wm.show,visible:wm.visible,changed,save,toast}
 const web=browser(context),box=mailbox(context)
 instrument=sonar({...context,web})
+const records=dossier(context)
+const storage=files(context,id=>{
+  if(id==='scan')wm.show('sonar')
+  else if(id==='victim'||Object.hasOwn(mail,id)){
+    wm.show('mail')
+    box.handle(id==='victim'?{account:id}:{mail:id})
+  }else web.goto({id})
+})
+$('viewerBody').innerHTML='<p>从文件管理打开文档，或在这里记录调查笔记。</p><button data-file="notes">调查笔记</button>'
 function changed(write=true){
   wm.refresh()
   box.badge()
   $('sound').textContent=$('muteButton').textContent=s.ui.muted?'取消静音':'静音'
   $('level').value=s.ui.volume*100
   syncEvidence(s)
-  dossier(s)
+  records.render()
+  storage.render()
   reports(s)
   instrument.update()
   if(write)save()
@@ -99,6 +112,8 @@ document.addEventListener('click',e=>{
   if(d.action==='export')download()
   if(d.action==='back')settings.close()
   if(d.action==='reset')reset()
+  records.handle(d)
+  storage.handle(d)
   web.handle(d)
   box.handle(d)
 })

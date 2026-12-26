@@ -1,5 +1,5 @@
 import {pages,depths,locks} from './content/index.js'
-import {canAccess,resolve,navigate,lookup,active,current,tabAction,search,unlock} from './core.js'
+import {add,canAccess,resolve,navigate,lookup,active,current,tabAction,search,unlock} from './core.js'
 import {$,esc,button,syncEvidence} from './utils.js'
 
 export function browser({s,changed,open,save}){
@@ -29,6 +29,11 @@ export function browser({s,changed,open,save}){
     web.dataset.source=page?.id||''
     if(page){
       web.innerHTML=page.body
+      if(!['home','entry','zoneLogin','restrictedLogin','restricted'].includes(page.id)){
+        add(s.work.seen,page.id)
+        web.insertAdjacentHTML('beforeend',button('copy',page.id,'保存副本到案件档案'))
+      }
+      if(page.id==='blueprint')web.insertAdjacentHTML('beforeend',button('file','map','查看原图')+button('copy','map','下载测绘图'))
       if(h.id==='aquarium'){
         const hero=document.createElement('header')
         hero.append(web.querySelector('h2'),web.querySelector('h3'),web.querySelector('p'))

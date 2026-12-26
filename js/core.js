@@ -5,7 +5,7 @@ export const add=(array,id)=>!array.includes(id) && !!array.push(id)
 export const norm=x=>String(x).toLowerCase().replace(/\s+/g,'')
 export const initialTab=(id='tab-1')=>({id,history:[{id:'home'}],pos:0})
 export function fresh(){
-  return {_v:4,accountUnlocks:['investigator'],currentAccount:'investigator',readMailIds:[],receivedMailIds:[],
+  return {_v:4,work:{notes:'',seen:[],copies:[],nodes:[],edges:[],stars:[]},accountUnlocks:['investigator'],currentAccount:'investigator',readMailIds:[],receivedMailIds:[],
     evidenceIds:[],pageUnlocks:[],toolUnlocks:[],sonarScanRecords:[],submissions:[],
     ui:{tabs:[initialTab()],activeTabId:'tab-1',bookmarks:[],windowLayout:{},muted:false,volume:0.3}}
 }
@@ -47,11 +47,13 @@ export function lookup(s,key){
   if(item?.to)add(s.pageUnlocks,item.to)
   return item
 }
+// Optional reasoning aids can evaluate the same groups without mutating case progress.
+export const matches=(ids,groups)=>groups.filter(group=>group.some(k=>ids.includes(k))).length
 export function progress(s,id){
   if(!Object.hasOwn(rules,id))return {ok:false}
   const count=s.evidenceIds.length
   const total=rules[id].length
-  const found=rules[id].filter(group=>group.some(k=>s.evidenceIds.includes(k))).length
+  const found=matches(s.evidenceIds,rules[id])
   return {count,total,found,ok:count>=5 && total===found}
 }
 export function submit(s,id){

@@ -1,3 +1,4 @@
+import {catalog,copy,move} from '../js/workspace.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as c from '../js/core.js'
@@ -32,6 +33,21 @@ test('all directions and exactly five proofs',()=>{
  c.collect(s,'ship','ship')
  assert.ok(c.submit(s,'experiment')&&c.receive(s)&&!c.receive(s))
  assert.deepEqual(migrate(s).submissions,s.submissions)
+})
+test('file references and board validation',()=>{
+ const s=c.fresh()
+ s.work.seen=['blueprint','tank','aquarium']
+ s.work.copies=[{source:'map',parent:'desktop'}]
+ s.work.nodes=[{id:'rules',note:'spoiler'}]
+ s.work.edges=[['rules','ship']]
+ const restored=migrate(s)
+ assert.deepEqual(catalog(restored).map(f=>f.id),['notes','aquarium'])
+ assert.ok(!copy(restored,'map')&&!move(restored,'aquarium','trash'))
+ assert.ok(copy(restored,'aquarium'))
+ assert.ok(move(restored,'copy-1','trash'))
+ assert.ok(move(restored,'copy-1','restore'))
+ assert.equal(restored.work.copies[0].parent,'case')
+ assert.deepEqual(restored.work.edges,[])
 })
 test('gates, scan and history',()=>{
  const s=c.fresh()

@@ -1,0 +1,58 @@
+#browserBody{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.tabBar,.browserToolbar,#marks{display:flex;align-items:center;gap:4px;padding:5px 8px;flex:none;overflow:auto;background:#14212a}
+.tabItem{display:flex;flex:none;max-width:210px;align-items:center;font-size:13px;border-radius:5px}
+.tabItem.active,.browserToolbar{background:var(--raised)}
+.tabItem button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 10px}
+.tabItem [data-close]{flex:none}
+.browserToolbar input{flex:1;font:14px var(--mono)}
+#marks:empty{display:none}
+#marks button{white-space:nowrap;flex:none;font-size:12px;padding:3px 8px}
+#web{flex:1;overflow:auto;padding:24px max(24px,(100% - 780px)/2);background:#f3f6f8;color:#213548;--ink:#236495;--line:#b3c3cd;color-scheme:light}
+#web button{color:white;background:var(--ink)}
+#web button:hover{background:#265377}
+#web [data-collect]{display:block;margin:16px 0;font:600 14px/1.6 sans-serif}
+#web [data-page]{cursor:pointer}
+#web [data-page]:hover{text-decoration:underline}
+#web:not(.deep,.internal) [style*="color"]{color:var(--ink)!important}
+#web:not(.deep,.internal) [style*="background"]{background:#dce9ef!important}
+#web h2{font-size:25px;color:var(--ink)}
+#web.search{padding-top:7cqw}
+.search [data-page],#web .card{display:block;text-align:left;margin:12px 0;padding:16px;width:100%;border-left:3px solid var(--ink);background:#fff}
+#web.search [data-page]{background:white;color:var(--ink)}
+#web.aquarium{background:#e6f7fb;--ink:#006998;border-top:4px solid #f9be51;padding-top:0}
+.aquarium header{position:relative;text-align:center;padding:28px 0 12px;background:radial-gradient(circle at 75% 80%,#ffffff38,transparent 32%),repeating-radial-gradient(ellipse at -10% 120%,#a2eafd26 0 1px,transparent 2px 22px),linear-gradient(#00508b,#17a7c7);text-shadow:1px 2px #075884}
+#web.aquarium header h2{margin:0;font-size:35px;color:white;letter-spacing:5px}
+#web.aquarium header p[style],.aquarium header h3{color:white!important;margin:4px;font:italic 20px Georgia,serif}
+.aquarium nav{display:flex;background:#006998;justify-content:center;position:sticky;top:0}
+.aquarium nav button{font-size:14px;border-right:1px solid #ffffff66;border-radius:0}
+.aquarium>h3,.company h2{padding:8px;border-bottom:3px solid var(--ink)}
+#web.forum{background:#e6edf6;counter-reset:floor;font:14px/1.7 SimSun,serif;--ink:#355789}
+.forum h2{border-top:12px solid #395885;padding-top:22px}
+#web.forum .card{border:1px solid #bacedf;box-shadow:inset 50px 0 #edf5fd;padding-left:66px;position:relative}
+.forum .card:before{counter-increment:floor;content:counter(floor) " 楼";position:absolute;left:10px;color:#647fa4}
+#web.company{--ink:#164587;background:#fff;border-top:14px solid #164587}
+.company ul{background:#edf4fc;padding-block:20px}
+#web.news{background:#fcfbf7;--ink:#873530;font:17px/2 SimSun,serif}
+.news h2{border-block:3px double #392e2b;text-align:center;padding:10px}
+.news h3{text-align:center;font-size:24px}
+#web.lab{--ink:#1d625e;border-top:7px solid var(--ink);background:#eef4f1}
+.lab h3,.wiki h2{border-bottom:1px solid var(--ink);padding-bottom:8px}
+#web.design{background:#faf7f1;--ink:#755442;border-left:16px solid #c2b49c}
+#web.wiki{background:white;--ink:#304463;font-family:Georgia,SimSun,serif}
+#web.internal,#web.deep{--ink:#a0dacf;background:#14242a;color:#dce7eb;--line:#37505b;color-scheme:dark;font-family:var(--mono),"Microsoft YaHei",sans-serif}
+#web.internal button,#web.deep button{background:#30645f}
+#web.internal .card,.passBox{background:#203742;padding:16px}
+#web.internal [style*="#788"],#web.deep [style*="#788"],#web.internal [style*="#3a4"],#web.internal [style*="#5a8"]{color:#adbfca!important}
+#web.internal [style*="#d94"],#web.deep [style*="#d94"]{color:#ff9c88!important}
+#web.deep{--ink:#a8cacb;background:repeating-linear-gradient(#07141e 0 3px,#0b1822 3px 4px);border-top:2px solid var(--danger)}
+#web.deep blockquote{margin:22px 0}
+#web input{color:white}
+@container(max-width:580px){
+ .browserToolbar button{padding:4px 6px}
+ #web{padding-inline:14px;font-size:14px}
+ #web.aquarium header h2{font-size:24px}
+ #web table{font-size:12px}
+ #web td,#web th{padding:4px!important}
+ #web blockquote{margin-inline:10px}
+ .tabItem{max-width:150px}
+}

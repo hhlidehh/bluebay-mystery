@@ -90,6 +90,12 @@ export function migrate(d){
   for(const id of list(d.submissions))if(!old&&typeof id==='string'&&progress(s,id).ok)add(s.submissions,id)
   if(s.submissions.includes(u.result))s.ui.result=u.result
   if(s.readMailIds.includes(u.mailId))s.ui.mailId=u.mailId
+  for(const key of ['browser','case','sonar','report','mail','files','viewer']){
+    const g=u.windowLayout?.[key]
+    if(g&&[g.x,g.y,g.w,g.h].every(Number.isFinite)){
+      s.ui.windowLayout[key]={x:g.x,y:g.y,w:g.w,h:g.h,snap:['left','right','max'].includes(g.snap)?g.snap:''}
+    }
+  }
   s.ui.muted=u.muted===true
   if(Number.isFinite(u.volume))s.ui.volume=Math.max(0,Math.min(1,u.volume))
   s.ui.bookmarks=[...new Set(list(u.bookmarks).filter(id=>typeof id==='string'&&Object.hasOwn(pages,id)&&canAccess(s,id)))]

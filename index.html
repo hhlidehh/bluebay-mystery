@@ -7,17 +7,31 @@
 <link rel="icon" href="data:,">
 <title>NEXUS · 蓝湾之谜</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sites.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
-<header id="topbar">NEXUS　网络调查终端　<small id="saveDot" role="status"></small></header>
-<main id="stage"><nav id="desktop"></nav></main>
+<header id="topbar"><strong class="logo">NEXUS</strong><span>网络调查终端</span>
+<small id="saveDot" role="status"></small><button data-action="mute" id="sound"></button>
+<button data-action="settings" id="prefs">设置</button><time id="clock"></time></header>
+<main id="stage"><svg id="contours" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<nav id="desktop"></nav><output id="toast" role="status" hidden></output></main>
 <footer id="dock" class="dock"></footer>
+<dialog id="boot">
+<div class="logo">NEXUS</div><h1>网络调查工作站</h1>
+<p>林默　 /　 NX-2025-0713</p>
+<div class="actions"><button data-action="start" class="primary">新建调查</button><button data-action="settings">本地存档与设置</button></div>
+</dialog>
 <dialog id="settings">
-<h2>本地存档</h2><p id="fault" role="alert"></p>
+<h2>工作站设置</h2><p id="fault" role="alert"></p>
+<label>海浪音量 <input id="level" type="range" min="0" max="100"></label>
+<button data-action="mute" id="muteButton"></button>
+<p><button data-action="layout">恢复默认窗口布局</button></p>
+<hr><h3>本地存档</h3>
+<p>进度保存在此浏览器中。仅导入本游戏导出的 JSON。</p>
 <button data-action="export">导出进度</button>
-<label>导入进度 <input id="import" type="file" accept=".json"></label>
-<button data-action="reset">重置档案</button>
-<button data-action="back">返回</button>
+<label class="file">导入进度 <input id="import" type="file" accept=".json"></label>
+<p><button class="danger" data-action="reset">重置档案</button>
+<button data-action="back">返回</button></p>
 </dialog>
 </body></html>

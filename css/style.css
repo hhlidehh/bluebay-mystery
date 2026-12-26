@@ -1,528 +1,92 @@
-
-
-/* 窗口控件（统一通过 .windowControlBtn.close / .windowControlBtn.minimize 使用） */
-
-*{
-box-sizing:border-box;
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#637988 transparent}
+:root{--desk:#142833;--base:#17232d;--panel:#202f3b;--raised:#2b3f4c;--line:#384e5b;--text:#e5edf1;--sub:#a4b8c4;--accent:#90d9ce;--danger:#ff967b;--space:16px;--ui:14px;--mono:Consolas,monospace;--shadow:0 18px 60px #020a1177;--focus:2px solid var(--accent);color-scheme:dark}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:44px minmax(0,1fr) 50px;background:var(--desk);font:var(--ui)/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:var(--text);overflow:hidden}
+svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,textarea,select{font:inherit;border:1px solid transparent;color:inherit;border-radius:4px;padding:6px 12px;min-width:0;max-width:100%}
+button{cursor:pointer;background:var(--raised);transition:background .12s}
+button:hover:not(:disabled),button.selected{background:#3b5767;color:white}
+button:disabled{cursor:default;opacity:.52}
+button.primary,[data-collect]:enabled{background:var(--accent);color:#132831;font-weight:bold}
+button.primary:hover,[data-collect]:enabled:hover{background:#b5f1e8;color:#163138}
+button.danger,#fault,#loginMsg,.hint{color:var(--danger)}
+input,textarea,select{background:#0f1c26;border-color:var(--line);padding:7px 10px}
+:focus-visible{outline:var(--focus);outline-offset:-2px}
+small{color:var(--sub);font-size:12px}
+hr{border:none;border-top:1px solid var(--line);margin:22px auto}
+#topbar,.dock,.windowTitleBar,.logo,.controls,.actions,#prefs{display:flex;align-items:center;gap:10px}
+#topbar,.dock{background:#101c25;padding:0 18px;border-bottom:1px solid var(--line);font-size:13px}
+.logo{font:700 17px var(--mono);letter-spacing:3px;color:var(--accent)}
+.logo svg{width:24px;height:24px;stroke-width:2.2}
+#clock{font:14px var(--mono);margin-left:8px}
+#saveDot{margin-left:auto}
+#topbar button,.dock button,.controls button,.icon,.tabItem button,.browserToolbar button,#marks button{background:transparent}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 77% 40%,#274654,#152833 70%)}
+#contours{position:absolute;width:100%;height:100%;stroke:#69929c;stroke-width:.85;pointer-events:none}
+#desktop{position:absolute;inset:0;display:flex;flex-flow:column wrap;align-content:flex-start;gap:8px;padding:16px;overflow:auto}
+.icon{position:relative;width:94px;min-height:86px;display:grid;justify-items:center;align-content:center;gap:7px;font-size:13px;padding:5px;text-shadow:0 1px 2px #081a20}
+.icon svg{width:34px;height:34px;color:#b3d8df;stroke-width:1.25}
+.icon.unread:after{content:'';background:var(--danger);width:9px;height:9px;position:absolute;right:25px;top:14px;border:2px solid var(--desk);border-radius:50%}
+#toast{position:absolute;right:16px;bottom:12px;background:#10212c;color:#e5efef;border-left:3px solid var(--accent);padding:12px 16px;z-index:99;max-width:min(380px,90vw);pointer-events:none;box-shadow:var(--shadow)}
+.dock{gap:4px;border-top:1px solid var(--line);overflow:auto}
+.dock button{display:flex;align-items:center;gap:9px;flex:none;border-bottom:2px solid transparent;border-radius:2px;padding:8px 14px}
+.dock .running{border-bottom-color:#6d8593;background:#1e303d}
+.dock .active{border-bottom-color:var(--accent);background:#2c4955;color:var(--accent)}
+.window{position:absolute;overflow:hidden;background:var(--base);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);container-type:inline-size;display:grid;grid-template-rows:39px minmax(0,1fr)}
+.activeWindow{border-color:#728d9a}
+.windowTitleBar{background:#22323e;font-size:13px;padding:0 0 0 14px;cursor:move;user-select:none;touch-action:none;border-bottom:1px solid var(--line)}
+.activeWindow .windowTitleBar{background:#2c414e}
+.windowTitleBar svg{width:17px;color:var(--accent)}
+.controls{margin-left:auto;gap:0}
+.controls button{width:42px;border-radius:0;font-size:17px;padding:4px 0}
+.controls [data-wm=close]:hover{background:#af5046}
+.resize{position:absolute;right:0;bottom:0;cursor:nwse-resize;touch-action:none;width:17px;height:17px;background:repeating-linear-gradient(-45deg,#8aa3ae 0 1px,transparent 1px 4px);clip-path:polygon(100% 0,0 100%,100% 100%)}
+.windowBody{padding:20px;overflow:auto;overflow-wrap:anywhere}
+article{line-height:1.85;overflow-wrap:anywhere;font-size:15px}
+article h2{font-size:21px;line-height:1.4}
+article img{max-width:100%}
+.endingSlot,.clue{padding:14px 18px;border-left:3px solid var(--accent);margin:12px auto;background:var(--panel)}
+dialog{width:min(480px,94vw);background:var(--base);color:inherit;border:1px solid #59717e;padding:clamp(20px,4vw,40px);box-shadow:var(--shadow);border-radius:8px}
+dialog::backdrop{background:#07111a88;backdrop-filter:blur(3px)}
+dialog h1{margin:28px 0 6px;font-size:25px}
+dialog p{color:var(--sub)}
+.actions{margin-top:30px;flex-wrap:wrap}
+#settings input{vertical-align:middle}
+#mailBody{display:grid;grid-template-columns:175px 245px 1fr;padding:0;overflow:hidden}
+#mailBody>*{min-width:0;overflow:auto;padding:16px 10px}
+#mailBody aside{background:#13202a}
+#mailBody nav{border-right:1px solid var(--line)}
+#mailBody aside button,#inbox button{width:100%;text-align:left;margin:3px auto;overflow-wrap:anywhere;padding:10px}
+#mailBody small{display:block}
+#mailBody nav h3{margin:0 0 12px 4px;font-size:14px}
+#mailQuery{width:100%;margin-bottom:8px}
+#inbox i{color:var(--accent);font-size:11px}
+#mailBody button:not(.selected,.primary,[data-collect]):not(:hover){background:transparent;border-color:var(--line)}
+#mailBody article{background:#1a2934;padding:22px clamp(16px,4cqw,54px)}
+#mailBody article header{font-size:13px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+#mailBody header h2{color:var(--text)}
+#mailBody article [style*="#788"],#result [style*="#788"]{color:var(--sub)!important}
+#mailBody article [style*="#d94"]{color:var(--danger)!important}
+.empty{text-align:center;margin-top:25%;color:var(--sub)}
+#login{grid-column:2/-1;justify-self:center;width:min(90%,390px)}
+#login input{display:block;width:100%;margin:6px 0 16px}
+@container(max-width:800px){
+ #mailBody{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ #mailBody aside{display:flex;gap:8px;padding:6px;overflow:auto}
+ #mailBody aside button{flex:none;width:auto;padding:6px}
+ #mailBody aside small,#mailBody:not(.reading) article,#mailBody.reading nav{display:none}
+ #login{grid-column:1}
 }
-
-body{
-margin:0;
-background:linear-gradient(120deg,#06131d,#020507);
-color:#d9e8ef;
-font-family:"Microsoft YaHei",Consolas,sans-serif;
-height:100vh;
-overflow:hidden;
+@media(max-width:900px){.dock button span{display:none}.dock{justify-content:center}}
+@media(max-width:739px){
+ body{grid-template-rows:42px minmax(0,1fr) 46px}
+ .resize,[data-wm=max],#topbar>span,#clock{display:none}
+ #topbar,.dock{padding:0 6px;gap:3px}
+ #topbar button,.dock button{padding:8px 6px}
+ .window{border:none;border-radius:0}
+ .logo{font-size:14px;letter-spacing:1px}
+ .window:not(.activeWindow){visibility:hidden}
+ #saveDot{font-size:11px}
+ .windowTitleBar{cursor:default}
+ #desktop{flex-direction:row;align-content:start}
 }
-
-/* 顶栏 */
-#topbar{
-height:55px;
-background:#07151f;
-border-bottom:1px solid #1d627a;
-display:flex;
-align-items:center;
-padding-left:25px;
-color:#54dfff;
-font-size:22px;
-}
-
-/* 桌面 */
-#desktop{
-padding:30px;
-min-height:calc(100vh - 140px);
-}
-
-/* 软件图标 */
-.icon{
-display:inline-flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-width:130px;
-height:110px;
-margin:15px;
-background:rgba(20,50,65,.8);
-border:1px solid #27748c;
-border-radius:12px;
-cursor:pointer;
-transition:.2s;
-}
-
-.icon:hover{
-background:#164458;
-transform:translateY(-5px);
-}
-
-/* 桌面底部快捷栏 */
-.dock{
-position:fixed;
-bottom:16px;
-left:50%;
-transform:translateX(-50%);
-display:flex;
-gap:10px;
-padding:10px 14px;
-background:rgba(6,16,24,.86);
-border:1px solid #2b5163;
-border-radius:16px;
-box-shadow:0 8px 24px rgba(0,0,0,.35);
-z-index:50;
-}
-
-.dock .dockItem{
-width:54px;
-height:54px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:24px;
-border-radius:12px;
-background:#103143;
-border:1px solid #2f6279;
-cursor:pointer;
-transition:.2s;
-position:relative;
-}
-
-.dock .dockItem:hover{
-background:#1a4a64;
-transform:translateY(-3px);
-}
-
-.dock .dockItem.active{
-outline:2px solid #58dcff;
-outline-offset:2px;
-}
-
-/* 窗口 */
-.window{
-display:none;
-position:absolute;
-top:70px;
-left:7%;
-width:86%;
-height:78%;
-background:#091219;
-border:1px solid #28758b;
-border-radius:14px;
-box-shadow:0 0 30px #000;
-overflow:hidden;
-z-index:20;
-resize:both;
-min-width:320px;
-min-height:240px;
-}
-
-.window.activeWindow{
-  box-shadow:0 0 24px rgba(88,220,255,.18),0 0 48px rgba(0,0,0,.5);
-}
-
-.windowTitleBar{
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:10px 12px;
-background:linear-gradient(90deg,#102533,#0b1820);
-border-bottom:1px solid #28505e;
-cursor:move;
-user-select:none;
-}
-
-.windowTitle{
-display:flex;
-align-items:center;
-gap:8px;
-font-size:16px;
-color:#58dcff;
-font-weight:600;
-}
-
-.windowIcon{
-font-size:16px;
-}
-
-.windowControls{
-display:flex;
-gap:6px;
-}
-
-.windowControlBtn{
-width:28px;
-height:28px;
-border:none;
-border-radius:6px;
-cursor:pointer;
-font-size:14px;
-color:white;
-}
-
-.windowControlBtn.minimize{background:#3c6b2b;}
-.windowControlBtn.minimize:hover{background:#4c8a35;}
-.windowControlBtn.close{background:#7b2020;}
-.windowControlBtn.close:hover{background:#b03030;}
-
-.windowBody{
-padding:16px;
-height:calc(100% - 50px);
-overflow:auto;
-background:linear-gradient(180deg,#0a131a 0%,#071018 100%);
-}
-
-.windowResizeHandle{
-position:absolute;
-bottom:0;
-right:0;
-width:18px;
-height:18px;
-cursor:nwse-resize;
-background:linear-gradient(135deg, transparent 0%, transparent 50%, #58dcff 50%, #58dcff 100%);
-opacity:.8;
-}
-
-.title{
-font-size:22px;
-color:#58dcff;
-border-bottom:1px solid #28505e;
-padding-bottom:10px;
-}
-
-/* 邮箱账户切换 */
-.accountBar{
-display:flex;
-gap:10px;
-margin:12px 0;
-padding:8px;
-background:#0a141c;
-border-radius:8px;
-}
-
-.accountTab{
-padding:10px 20px;
-background:#13232e;
-border-radius:6px;
-cursor:pointer;
-transition:.2s;
-font-size:14px;
-color:#8bb8cc;
-}
-
-.accountTab:hover{
-background:#1b384a;
-color:white;
-}
-
-.accountTab.active{
-background:#07566c;
-color:white;
-}
-
-.accountTab.loggedOut{color:#788;}
-
-/* 邮箱布局 */
-.mailLayout{display:flex;gap:0;height:calc(100% - 50px);}
-.mailSidebar{width:200px;min-width:200px;background:#0a141c;border-right:1px solid #1d3a48;padding:10px;overflow-y:auto;}
-.mailMain{flex:1;padding:10px 15px;overflow-y:auto;}
-
-.sidebarTitle{color:#58dcff;font-size:13px;padding:8px 0;border-bottom:1px solid #1d3a48;margin-bottom:8px;}
-.sidebarAcct{padding:10px 12px;margin:4px 0;border-radius:6px;cursor:pointer;transition:.2s;font-size:12px;color:#8bb8cc;}
-.sidebarAcct:hover{background:#13232e;color:white;}
-.sidebarAcct.active{background:#07566c;color:white;}
-.sidebarAcct .name{font-size:14px;font-weight:bold;}
-.sidebarAcct .mail{color:#5a8a9a;}
-.sidebarAdd{padding:10px 12px;margin:4px 0;border-radius:6px;cursor:pointer;font-size:13px;color:#36bddd;border:1px dashed #1d3a48;text-align:center;}
-.sidebarAdd:hover{background:#13232e;}
-
-.loginForm{max-width:400px;margin:40px auto;}
-
-/* 密码输入区 */
-.passBox{
-background:#0a141c;
-padding:15px;
-margin:12px 0;
-border-radius:8px;
-border-left:3px solid #f0a030;
-}
-
-.passBox input{
-margin-right:10px;
-min-width:200px;
-}
-
-.hint{
-color:#f0a030;
-font-size:14px;
-margin-top:8px;
-}
-
-/* 浏览器工具栏 */
-.tabBar{
-display:flex;
-align-items:center;
-gap:6px;
-padding:8px 10px;
-background:#091b26;
-border:1px solid #1d3a48;
-border-bottom:none;
-border-radius:8px 8px 0 0;
-}
-
-.tabItem{
-display:flex;
-align-items:center;
-gap:6px;
-background:#0f1a22;
-border:1px solid #1f4f6a;
-border-radius:6px;
-padding:6px 10px;
-cursor:pointer;
-color:#b8d2e0;
-font-size:13px;
-}
-
-.tabItem.active{
-background:#15456a;
-color:white;
-border-color:#36bddd;
-}
-
-.tabCloseBtn{
-background:transparent;
-border:none;
-color:#7b9db3;
-cursor:pointer;
-font-size:12px;
-padding:0;
-}
-
-.tabCloseBtn:hover{
-color:#f07a7a;
-}
-
-.tabAddBtn{
-margin-left:auto;
-background:#0f2c41;
-border:1px solid #1e4f6b;
-border-radius:6px;
-color:#8bb8cc;
-padding:6px 10px;
-cursor:pointer;
-}
-
-.tabAddBtn:hover{
-background:#1a4a68;
-color:white;
-}
-
-.browserNoResults{
-  background:#08151f;
-  border:1px solid #284d67;
-  border-radius:10px;
-  padding:18px;
-  margin-top:12px;
-  color:#a1b8c7;
-}
-
-.browserNoResults b{
-  color:#dbeeff;
-}
-
-.browserToolbar{
-display:flex;
-gap:6px;
-padding:8px 10px;
-background:#0f1a22;
-border:1px solid #1d3a48;
-border-radius:8px 8px 0 0;
-align-items:center;
-}
-
-.navBtn{
-width:34px;
-height:30px;
-background:#13232e;
-border:1px solid #1d3a48;
-border-radius:4px;
-color:#7aacc2;
-font-size:16px;
-cursor:pointer;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:0;
-}
-
-.navBtn:hover{background:#1e3a4d;color:white;}
-.navBtn:disabled{opacity:.3;cursor:default;}
-
-.addrBarWrap{
-flex:1;
-display:flex;
-align-items:center;
-background:#071016;
-border:1px solid #1d3a48;
-border-radius:20px;
-padding:0 12px;
-}
-
-.addrBarWrap .addrIcon{
-color:#36bddd;
-margin-right:8px;
-font-size:13px;
-}
-
-.addrBarWrap input{
-flex:1;
-background:transparent;
-border:none;
-color:#b8dae8;
-padding:8px 0;
-font-size:14px;
-outline:none;
-}
-
-.addrBarWrap input:focus{
-color:white;
-}
-
-.browserContent{
-background:#091219;
-border:1px solid #1d3a48;
-border-top:none;
-border-radius:0 0 8px 8px;
-padding:15px;
-min-height:200px;
-}
-
-.sonarWarning{color:#ff6b6b;}
-.sonarHint{color:#7ab5ff;}
-
-.deepCard{
-background:#07181f;
-border-left:3px solid #5ac8ff;
-padding:15px;
-margin:12px 0;
-}
-
-.deepCard span{color:#c1e8ff;}
-
-.deepUnlock{border-left:3px solid #55ff88;}
-
-.sonarDeepPage{
-background:#02101a;
-border:1px solid #0f2a42;
-padding:16px;
-border-radius:10px;
-margin-top:18px;
-}
-
-.sonarDeepPageHeader{
-font-size:16px;
-margin-bottom:10px;
-color:#7af9ff;
-}
-
-.deepPageHeader{
-font-size:18px;
-margin-bottom:12px;
-color:#88e0ff;
-}
-
-/* 搜索 */
-.searchbox{
-display:flex;
-gap:10px;
-}
-
-input{
-flex:1;
-background:#020507;
-border:1px solid #386070;
-color:white;
-padding:12px;
-font-size:16px;
-}
-
-button{
-background:#07566c;
-border:none;
-color:white;
-padding:10px 20px;
-cursor:pointer;
-border-radius:5px;
-}
-
-button:hover{
-background:#0b7895;
-}
-
-/* 网站结果 */
-.card{
-background:#111d25;
-border-left:3px solid #36bddd;
-padding:15px;
-margin:12px 0;
-cursor:pointer;
-}
-
-.card:hover{
-background:#182c38;
-}
-
-/* 线索 */
-.clue{
-background:#14251d;
-border-left:3px solid #55ff88;
-padding:10px;
-margin:10px 0;
-}
-
-/* 邮箱邮件列表 */
-.email{
-background:#111a20;
-padding:15px;
-margin:10px 0;
-border:1px solid #344c58;
-cursor:pointer;
-}
-
-.email:hover{
-background:#172c37;
-}
-
-.email .emailFrom{
-color:#58a0b8;
-font-size:13px;
-margin-top:4px;
-}
-
-.timeline{
-padding-left:15px;
-line-height:2;
-}
-
-.tag{
-color:#55ff88;
-}
-
-/* 结局解锁卡片 */
-.endingSlot{
-background:#0a141c;
-padding:15px;
-margin:12px 0;
-border-radius:8px;
-border-left:3px solid #07566c;
-}
-
-.endingHint{
-color:#f0a030;
-font-size:14px;
-margin-bottom:8px;
-font-weight:bold;
-}
-
-/* 未读红点 */
-.unreadDot{display:none;position:absolute;top:6px;right:10px;width:10px;height:10px;background:#d94a4a;border-radius:50%;}
-.icon{position:relative;}
-.mailDot{display:inline-block;width:8px;height:8px;background:#d94a4a;border-radius:50%;margin-right:6px;vertical-align:middle;}
-.dock{z-index:999}.windowBody{line-height:1.75} [data-page]{cursor:pointer} #web{overflow-wrap:anywhere} #mailBody nav{margin:16px 0}

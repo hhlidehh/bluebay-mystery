@@ -2,7 +2,7 @@ import {pages,depths,locks} from './content/index.js'
 import {canAccess,resolve,navigate,lookup,active,current,tabAction,search,unlock} from './core.js'
 import {$,esc,button,syncEvidence} from './utils.js'
 
-export function browser({s,changed,open}){
+export function browser({s,changed,open,save}){
   const u=s.ui
   const title=h=>esc(pages[h.id]?.title??h.error??('搜索 · '+h.key))
   $('browserBody').innerHTML=`<div class="tabBar" id="tabs"></div>
@@ -11,7 +11,8 @@ export function browser({s,changed,open}){
     <button data-nav="refresh" title="刷新">↻</button>
     <input id="addr" aria-label="虚拟地址或关键词" placeholder="输入网址或搜索关键词">
     <button data-nav="go">前往</button>
-  </div><article id="web"></article>`
+    <button data-nav="star" id="star" title="收藏当前页">☆</button>
+  </div><div id="marks"></div><article id="web"></article>`
   const web=$('web')
   function render(){
     const t=active(s),h=current(s)
@@ -20,10 +21,20 @@ export function browser({s,changed,open}){
     $('addr').value=page?.url??h.key??''
     $('prev').disabled=t.pos===0
     $('next').disabled=t.pos===t.history.length-1
+    $('star').disabled=!page
+    $('star').textContent=u.bookmarks.includes(h.id)?'★':'☆'
+    $('marks').innerHTML=u.bookmarks.map(id=>button('page',id,pages[id].title)).join('')
+    $('tabs').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'nearest'})
     web.className=page?.theme||'search'
     web.dataset.source=page?.id||''
     if(page){
       web.innerHTML=page.body
+      if(h.id==='aquarium'){
+        const hero=document.createElement('header')
+        hero.append(web.querySelector('h2'),web.querySelector('h3'),web.querySelector('p'))
+        web.prepend(hero)
+        hero.insertAdjacentHTML('afterend','<nav><button data-jump="0">首页</button><button data-jump="1">场馆信息</button><button data-jump="2">访客须知</button></nav>')
+      }
       if(page.id==='tank'&&s.toolUnlocks.includes('das')){
         const walker=document.createTreeWalker(web,NodeFilter.SHOW_TEXT)
         while(walker.nextNode())walker.currentNode.nodeValue=walker.currentNode.nodeValue.replaceAll('9','999')
@@ -51,6 +62,12 @@ export function browser({s,changed,open}){
   }
   const go=()=>{if($('addr').value.trim())goto(resolve(s,$('addr').value))}
   function handle(d){
+    if(d.jump)web.querySelectorAll('header,h3:not(header h3)')[Number(d.jump)]?.scrollIntoView({block:'start'})
+    if(d.nav==='star'&&current(s).id){
+      const id=current(s).id
+      if(u.bookmarks.includes(id))u.bookmarks=u.bookmarks.filter(x=>x!==id)
+      else u.bookmarks.push(id)
+    }
     if(d.page)return goto({id:d.page})
     if(d.nav==='go')return go()
     if(d.nav||d.switch||d.close){
@@ -73,6 +90,14 @@ export function browser({s,changed,open}){
       else web.querySelector('.hint').textContent='验证失败，请检查访问码。'
     }
   }
+  let scrollSave
+  web.onscroll=()=>{
+    if(!web.clientHeight)return
+    current(s).scroll=web.scrollTop
+    clearTimeout(scrollSave)
+    scrollSave=setTimeout(save,180)
+  }
+  window.addEventListener('pagehide',()=>{if(scrollSave&&web.clientHeight)save()})
   render()
   return {handle,render,goto}
 }

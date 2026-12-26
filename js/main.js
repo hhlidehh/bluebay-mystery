@@ -1,3 +1,4 @@
+import {desktop,toast} from './desktop.js'
 import {fresh,collect,submit,receive} from './core.js'
 import {KEY,OLD,load,migrate,persist} from './save.js'
 import {$,syncEvidence} from './utils.js'
@@ -8,21 +9,33 @@ import {reports,dossier} from './endings.js'
 import {sonar} from './sonar.js'
 
 const settings=$('settings')
-let blocked=false,s
+let blocked=false,leaving=false,s
 try{s=load()}catch(e){
   blocked=true
   $('fault').textContent='存档读取失败，原数据保留，自动保存已暂停。可导入备份或重置。'+e.message
   settings.showModal()
 }
+const continuing=!!s
 s??=fresh()
+desktop()
+const boot=$('boot')
+if(continuing){
+  const start=boot.querySelector('[data-action=start]')
+  start.dataset.action='continue'
+  start.textContent='继续调查'
+  start.insertAdjacentHTML('afterend','<button data-action="reset">新建调查</button>')
+}
+boot.oncancel=e=>e.preventDefault()
+if(!blocked)boot.showModal()
 function save(){
+  if(leaving)return
   if(blocked)return $('saveDot').textContent='存档异常 · 暂停保存'
   try{persist(s);$('saveDot').textContent='已自动保存'}
   catch{$('saveDot').textContent='保存失败，请导出进度'}
 }
 function reset(){
   if(!confirm('重置本游戏的全部进度？')||!confirm('最后确认，清除本机案件及旧存档？'))return
-  try{localStorage.removeItem(OLD);localStorage.removeItem(KEY);location.reload()}
+  try{localStorage.removeItem(OLD);localStorage.removeItem(KEY);leaving=true;location.reload()}
   catch{$('fault').textContent='无法删除本地进度'}
 }
 $('import').onchange=async e=>{
@@ -30,7 +43,7 @@ $('import').onchange=async e=>{
   if(!f)return
   try{
     const data=migrate(JSON.parse(await f.text()))
-    if(confirm('以所选存档替换当前进度？')){persist(data);location.reload()}
+    if(confirm('以所选存档替换当前进度？')){persist(data);leaving=true;location.reload()}
   }catch{$('fault').textContent='导入失败，请检查版本、文件格式或存储空间。'}
   e.target.value=''
 }
@@ -42,13 +55,15 @@ function download(){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 let instrument
-const wm=windows({mail:'委托邮箱',browser:'NEXUS 搜索',case:'案件档案',report:'调查报告',sonar:'深海声呐'},()=>instrument?.update())
-$('desktop').insertAdjacentHTML('beforeend','<button data-action="settings">本地存档</button>')
-const context={s,open:wm.show,visible:wm.visible,changed}
+const wm=windows({mail:'委托邮箱',browser:'NEXUS 搜索',case:'案件档案',report:'调查报告',sonar:'深海声呐'},()=>instrument?.update(),s.ui.windowLayout,save,id=>id!=='sonar'||s.toolUnlocks.includes('das'))
+const context={s,open:wm.show,visible:wm.visible,changed,save,toast}
 const web=browser(context),box=mailbox(context)
 instrument=sonar({...context,web})
 function changed(write=true){
-  document.querySelector('[data-open="sonar"]').style.display=s.toolUnlocks.includes('das')?'':'none'
+  wm.refresh()
+  box.badge()
+  $('sound').textContent=$('muteButton').textContent=s.ui.muted?'取消静音':'静音'
+  $('level').value=s.ui.volume*100
   syncEvidence(s)
   dossier(s)
   reports(s)
@@ -68,8 +83,18 @@ document.addEventListener('click',e=>{
     box.render()
     web.render()
     changed()
+    toast('新邮件已送达 · 林默的收件箱')
     wm.show('mail')
   }
+  if(d.action==='start'||d.action==='continue'){
+    boot.close()
+    wm.show('mail')
+    if(!continuing)toast('先阅读委托和技术协助邮件，再用 NEXUS 搜索，记得保存证据。')
+    changed()
+    web.render()
+  }
+  if(d.action==='layout'){wm.reset();settings.close()}
+  if(d.action==='mute'){s.ui.muted=!s.ui.muted;changed()}
   if(d.action==='settings')settings.showModal()
   if(d.action==='export')download()
   if(d.action==='back')settings.close()
@@ -77,4 +102,5 @@ document.addEventListener('click',e=>{
   web.handle(d)
   box.handle(d)
 })
+$('level').oninput=()=>{s.ui.volume=Number($('level').value)/100;changed()}
 changed(false)

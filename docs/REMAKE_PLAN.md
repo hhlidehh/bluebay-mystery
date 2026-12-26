@@ -7,3 +7,7 @@
 ## P0 · 内容基线、统一权限、进度迁移与可玩回归
 
 完成 js/content、core、save 与应用入口拆分，替换旧 js/data 混合逻辑。测试固定旧提交逐项比较，保留 3 账户、11+1 邮件、14+9+5 网页、31 证据、10 组检索、三结案和残缺拼图文案。保留有效五条门槛，疑点交策划。node --test tests/core.test.js 通过 5 项，node tests/play.cjs 在 Edge 实际从委托进入两邮箱、三个门禁、三结案及五深层页面，修复窗口遮挡后通过。下一步 P1 处理窗口与软件外观。
+
+## P1 · 工作站、浏览器与邮件客户端
+
+完成 index、css/style 与 sites、js/desktop、wm、main、browser、mail、save。窗口支持边缘吸附、切换、最大化与还原、缩放、布局恢复和重置。加入启动、设置、收藏、搜索、邮件阅读及站点主题。保留原文、读信与手动取证分离。npm test 5/5，Edge play 和 layout 通过，截图见 docs/screens，390 宽采用应用切换。下一步 P2 文件、笔记与证据板。

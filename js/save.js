@@ -1,94 +1,108 @@
-// ==========================================
-// 本地存档系统
-// ==========================================
-
-function saveGame(){
-  let data={
-    clues,timeline,
-    loggedInAccounts,currentAccount,
-    archiveUnlocked,zonesUnlocked,restrictedUnlocked,
-    sonarUnlocked,sonarScans,deepUnlocked,
-    browserTabs,activeBrowserTab,browserTabCounter,
-    accts:{},mailReadState:{},_v:3
-  };
-  for(let k in accounts){
-    let accountState=accounts[k]||{};
-    let readCount = accountState._read instanceof Set ? accountState._read.size : 0;
-    let unreadCount = Math.max(0, (Array.isArray(accountState.mails)?accountState.mails.length:0) - readCount);
-    accountState.unread = unreadCount;
-    data.accts[k]={
-      loggedIn:!!accountState.loggedIn,
-      name:accountState.name,
-      mail:accountState.mail,
-      password:accountState.password,
-      unread:accountState.unread,
-      mails:Array.isArray(accountState.mails)?accountState.mails.map(m=>({...m})):[],
-      _read: accountState._read ? Array.from(accountState._read) : []
-    };
-    data.mailReadState[k]= accountState._read ? Array.from(accountState._read) : [];
+import {accounts,mail,pages,evidence,depths} from './content/index.js'
+import {fresh,canAccess,list,add,initialTab,measure,progress} from './core.js'
+export const KEY='aquarium_save_v4', OLD='aquarium_save'
+const legacyPage=name=>Object.values(pages).find(p=>p.legacy===name)?.id
+function restoreTabs(s,tabs,activeId,old){
+  const valid=[]
+  for(const t of list(tabs)){
+    if(!Array.isArray(t?.history))continue
+    let id=t.id
+    if(typeof id!=='string'||!/^tab-\d{1,9}$/.test(id)||valid.some(v=>v.id===id)){
+      let n=1
+      while(valid.some(v=>v.id==='tab-'+n))n++
+      id='tab-'+n
+    }
+    const tab=initialTab(id)
+    if(t.history.length)tab.history=t.history.map(h=>{
+      const page=old?legacyPage(h?.id):h?.id
+      const scroll=Number.isFinite(h?.scroll)?Math.max(0,h.scroll):0
+      if(typeof page==='string' && canAccess(s,page) && Object.hasOwn(pages,page))return {id:page,scroll}
+      if(typeof h?.key==='string')return {key:h.key,scroll}
+      return {error:'地址失效或访问受限'}
+    })
+    const pos=old?t.historyPos:t.pos
+    tab.pos=Number.isInteger(pos)&&tab.history[pos]?pos:0
+    valid.push(tab)
   }
-  localStorage.setItem('aquarium_save',JSON.stringify(data));
-  let dot=document.getElementById('saveDot');
-  if(dot){dot.style.opacity=1;setTimeout(()=>dot.style.opacity=0,1200);}
+  if(valid.length){
+    s.ui.tabs=valid
+    s.ui.activeTabId=valid.find(t=>t.id===activeId)?.id||valid[0].id
+  }
 }
-
-function loadGame(){
-  let raw=localStorage.getItem('aquarium_save');
-  if(!raw) return false;
-  try{
-    let d=JSON.parse(raw);
-    if(!d._v||d._v<2) return false; // 旧版本存档忽略
-    clues=d.clues||[]; timeline=d.timeline||[];
-    loggedInAccounts=d.loggedInAccounts||['investigator'];
-    currentAccount=d.currentAccount||'investigator';
-    archiveUnlocked=d.archiveUnlocked||false;
-    zonesUnlocked=d.zonesUnlocked||false;
-    restrictedUnlocked=d.restrictedUnlocked||false;
-    sonarUnlocked=d.sonarUnlocked||false;
-    sonarScans=d.sonarScans||{};
-    deepUnlocked=d.deepUnlocked||{};
-    if(sonarUnlocked){ document.getElementById("sonarIcon").style.display="inline-flex"; }
-    browserTabs = Array.isArray(d.browserTabs)?d.browserTabs:[];
-    activeBrowserTab = typeof d.activeBrowserTab === 'number'? d.activeBrowserTab : 0;
-    browserTabCounter = typeof d.browserTabCounter === 'number'? d.browserTabCounter : 0;
-    // 若存档缺少 counter，从现有标签 id 恢复
-    if(!browserTabCounter && browserTabs.length){
-      browserTabs.forEach(t=>{ let n=parseInt(String(t.id||'').replace('tab-',''))||0; if(n>browserTabCounter) browserTabCounter=n; });
+export function migrate(d){
+  if(![2,3,4].includes(d?._v))throw Error('无法识别存档版本')
+  const old=d._v<4, s=fresh()
+  if(old?![d.clues,d.loggedInAccounts,d.browserTabs].some(Array.isArray)&&!d.accts:
+    ![d.evidenceIds,d.accountUnlocks,d.ui?.tabs,d.pageUnlocks,d.readMailIds,d.toolUnlocks,d.submissions,d.sonarScanRecords].every(Array.isArray))
+    throw Error('进度结构不完整')
+  for(const key of Object.keys(accounts)){
+    if(list(old?d.loggedInAccounts:d.accountUnlocks).includes(key)||(old&&d.accts?.[key]?.loggedIn===true))add(s.accountUnlocks,key)
+  }
+  if(s.accountUnlocks.includes(d.currentAccount))s.currentAccount=d.currentAccount
+  const flags=old?['archive','zones','restricted'].filter(k=>d[k+'Unlocked']===true):list(d.pageUnlocks)
+  if(flags.includes('archive')){
+    s.pageUnlocks=['archive']
+    if(flags.includes('zones'))add(s.pageUnlocks,'zones')
+    if(flags.includes('restricted')){
+      add(s.pageUnlocks,'restricted')
+      for(const id of ['tank','personnel']){
+        const seen=old && (list(d.browserTabs).some(t=>list(t?.history).some(h=>h?.id===pages[id].legacy)) ||
+          list(d.clues).includes(evidence[pages[id].evidence[0]].text) || (id==='tank'&&d.deepUnlocked?.['9号展缸_深层']===true))
+        if(seen||flags.includes(id))add(s.pageUnlocks,id)
+      }
     }
-    if(browserTabs.length===0){
-      browserTabs=[];
-      activeBrowserTab=0;
-    } else if(activeBrowserTab<0||activeBrowserTab>=browserTabs.length){
-      activeBrowserTab=0;
+  }
+  const das=old?d.sonarUnlocked===true || list(d.accts?.investigator?.mails).some(m=>m?.title===mail.das.title):
+    d.toolUnlocks.includes('das')&&list(d.receivedMailIds).includes('das')
+  if(das){
+    s.toolUnlocks.push('das')
+    s.receivedMailIds.push('das')
+    for(const [key,{target,depth}] of Object.entries(depths)){
+      if(canAccess(s,key)&&(old?d.deepUnlocked?.[pages[target].legacy]===true:flags.includes(target))){
+        add(s.pageUnlocks,target)
+        s.sonarScanRecords.push({id:key,d:depth})
+      }
     }
-    if(d.accts) for(let k in d.accts) if(accounts[k]){
-      let saved = d.accts[k] || {};
-      accounts[k].loggedIn = !!saved.loggedIn;
-      if(saved.name) accounts[k].name = saved.name;
-      if(saved.mail) accounts[k].mail = saved.mail;
-      if(saved.password) accounts[k].password = saved.password;
-      if(saved.unread != null) accounts[k].unread = saved.unread;
-      if(Array.isArray(saved.mails)) accounts[k].mails = saved.mails.map(m=>({...m}));
-      accounts[k]._read = new Set(Array.isArray(saved._read) ? saved._read : []);
+    const records=old?Object.keys(d.sonarScans||{}).map(k=>{
+      const match=k.match(/^depth_(.+)_(\d+)$/)
+      return match && {id:legacyPage(match[1]),d:Number(match[2])}
+    }):d.sonarScanRecords
+    for(const r of records){
+      if(typeof r?.id!=='string'||!Number.isInteger(r.d))continue
+      const hit=measure(s,r.id,r.d)
+      if(!hit || (hit.target&&!canAccess(s,hit.target)))continue
+      s.sonarScanRecords=s.sonarScanRecords.filter(x=>x.id!==r.id||x.d!==r.d)
+      s.sonarScanRecords.push({id:r.id,d:r.d})
     }
-    if(d.mailReadState) for(let k in d.mailReadState) if(accounts[k]){
-      accounts[k]._read = new Set(Array.isArray(d.mailReadState[k]) ? d.mailReadState[k] : []);
-    }
-    // 重建线索UI
-    document.getElementById('clueBox').innerHTML=clues.map(n=>`<div class="clue"><span class="tag">证据：</span>${n}</div>`).join('');
-    document.getElementById('timelineBox').innerHTML=timeline.join('<br>');
-    checkEndings();
-    return true;
-  }catch(e){return false;}
+  }
+  for(const m of Object.values(mail)){
+    const read=d.mailReadState?.[m.account]??d.accts?.[m.account]?._read
+    if(canAccess(s,m.id)&&(old?list(read).includes(m.index):d.readMailIds.includes(m.id)))add(s.readMailIds,m.id)
+  }
+  for(const k of list(old?d.clues:d.evidenceIds)){
+    const id=old?Object.keys(evidence).find(i=>evidence[i].text===k):k
+    if(typeof id!=='string'||!Object.hasOwn(evidence,id))continue
+    const source=evidence[id].source
+    if(source==='victim'?s.accountUnlocks.includes('victim'):source==='scan'?s.sonarScanRecords.some(r=>measure(s,r.id,r.d)?.target):canAccess(s,source))add(s.evidenceIds,id)
+  }
+  if(das)add(s.evidenceIds,'grant')
+  const u=old?{}:d.ui
+  for(const id of list(d.submissions))if(!old&&typeof id==='string'&&progress(s,id).ok)add(s.submissions,id)
+  if(s.submissions.includes(u.result))s.ui.result=u.result
+  if(s.readMailIds.includes(u.mailId))s.ui.mailId=u.mailId
+  s.ui.muted=u.muted===true
+  if(Number.isFinite(u.volume))s.ui.volume=Math.max(0,Math.min(1,u.volume))
+  s.ui.bookmarks=[...new Set(list(u.bookmarks).filter(id=>typeof id==='string'&&Object.hasOwn(pages,id)&&canAccess(s,id)))]
+  restoreTabs(s,old?d.browserTabs:u.tabs,old?d.browserTabs?.[d.activeBrowserTab]?.id:u.activeTabId,old)
+  return s
 }
-
-function resetGameProgress(){
-  let firstConfirm=window.confirm('⚠️ 确定要重置档案吗？这会清除当前所有调查进度，并恢复为初始状态。');
-  if(!firstConfirm) return;
-
-  let secondConfirm=window.confirm('⚠️ 这是最后一次确认。重置后当前进度将无法恢复，是否继续？');
-  if(!secondConfirm) return;
-
-  localStorage.removeItem('aquarium_save');
-  window.location.reload();
+export function persist(s){
+  localStorage.setItem(KEY,JSON.stringify(s))
+}
+export function load(){
+  const raw=localStorage.getItem(KEY)??localStorage.getItem(OLD)
+  if(raw===null)return null
+  const s=migrate(JSON.parse(raw))
+  if(localStorage.getItem(KEY)===null)persist(migrate(s))
+  return s
 }
